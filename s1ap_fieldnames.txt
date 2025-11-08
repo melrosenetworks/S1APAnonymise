@@ -1,0 +1,942 @@
+F	NAS S1AP Opcode	dct2000.nas-s1ap.opcode	FT_UINT8	dct2000	BASE_DEC	0x0	
+F	S1AP Cause Type	diameter.3gpp.ran_nas.s1ap_type	FT_UINT8	diameter.3gpp	BASE_DEC	0xf	
+F	S1AP Radio Network Cause Value	diameter.3gpp.ran_nas.radio_cause	FT_UINT8	diameter.3gpp	BASE_DEC	0x0	
+F	S1AP Transport Cause Value	diameter.3gpp.ran_nas.transport_cause	FT_UINT8	diameter.3gpp	BASE_DEC	0x0	
+F	S1AP NAS Cause Value	diameter.3gpp.ran_nas.nas_cause	FT_UINT8	diameter.3gpp	BASE_DEC	0x0	
+F	S1AP Protocol Cause Value	diameter.3gpp.ran_nas.protocol_cause	FT_UINT8	diameter.3gpp	BASE_DEC	0x0	
+F	S1AP Misc. Cause Value	diameter.3gpp.ran_nas.misc_cause	FT_UINT8	diameter.3gpp	BASE_DEC	0x0	
+F	mME-UE-S1AP-ID	e2ap.mME_UE_S1AP_ID	FT_UINT32	e2ap	BASE_DEC	0x0	
+F	RAN/NAS S1AP Cause Type	gtpv2.ran_nas.s1ap_type	FT_UINT8	gtpv2	BASE_DEC	0xf	
+F	mME-UE-S1AP-ID	kpm-v2.mME_UE_S1AP_ID	FT_UINT32	kpm-v2	BASE_DEC	0x0	
+F	mMEUES1APID	lix2.mMEUES1APID	FT_UINT32	xiri	BASE_DEC	0x0	
+F	eNBUES1APID	lix2.eNBUES1APID	FT_UINT32	xiri	BASE_DEC	0x0	RANUES1APID
+F	rANUES1APID	lix2.rANUES1APID	FT_UINT32	xiri	BASE_DEC	0x0	
+F	S1AP ENB Identifier	cflow.pie.ntop.s1ap_enb_ue_s1ap_id	FT_UINT32	cflow	BASE_DEC	0x0	
+F	S1AP MME Identifier	cflow.pie.ntop.s1ap_mme_ue_s1ap_id	FT_UINT32	cflow	BASE_DEC	0x0	
+F	S1AP EMM Message Type from MME to ENB	cflow.pie.ntop.s1ap_msg_emm_type_mme_to_enb	FT_UINT8	cflow	BASE_DEC	0x0	
+F	S1AP ESM Message Type from MME to ENB	cflow.pie.ntop.s1ap_msg_esm_type_mme_to_enb	FT_UINT8	cflow	BASE_DEC	0x0	
+F	S1AP EMM Message Type from ENB to MME	cflow.pie.ntop.s1ap_msg_emm_type_enb_to_mme	FT_UINT8	cflow	BASE_DEC	0x0	
+F	S1AP ESM Message Type from ENB to MME	cflow.pie.ntop.s1ap_msg_esm_type_enb_to_mme	FT_UINT8	cflow	BASE_DEC	0x0	
+F	S1AP Cause from ENB to MME	cflow.pie.ntop.s1ap_cause_enb_to_mme	FT_UINT8	cflow	BASE_DEC	0x0	
+F	S1AP Detailed Cause from ENB to MME	cflow.pie.ntop.s1ap_detailed_cause_enb_to_mme	FT_UINT8	cflow	BASE_DEC	0x0	
+P	S1 Application Protocol	s1ap
+F	transportLayerAddress(IPv4)	s1ap.transportLayerAddressIPv4	FT_IPv4	s1ap		0x0	
+F	transportLayerAddress(IPv6)	s1ap.transportLayerAddressIPv6	FT_IPv6	s1ap		0x0	
+F	TraceID	s1ap.E_UTRAN_Trace_ID.TraceID	FT_UINT24	s1ap	BASE_HEX	0x0	
+F	TraceRecordingSessionReference	s1ap.E_UTRAN_Trace_ID.TraceRecordingSessionReference	FT_UINT16	s1ap	BASE_HEX	0x0	
+F	S1-MME	s1ap.interfacesToTrace.S1_MME	FT_BOOLEAN	s1ap	8	0x80	
+F	X2	s1ap.interfacesToTrace.X2	FT_BOOLEAN	s1ap	8	0x40	
+F	Uu	s1ap.interfacesToTrace.Uu	FT_BOOLEAN	s1ap	8	0x20	
+F	F1-C	s1ap.interfacesToTrace.F1_C	FT_BOOLEAN	s1ap	8	0x10	
+F	E1	s1ap.interfacesToTrace.E1	FT_BOOLEAN	s1ap	8	0x8	
+F	Reserved	s1ap.interfacesToTrace.Reserved	FT_UINT8	s1ap	BASE_HEX	0x7	
+F	128-EEA1	s1ap.encryptionAlgorithms.EEA1	FT_BOOLEAN	s1ap	16	0x8000	
+F	128-EEA2	s1ap.encryptionAlgorithms.EEA2	FT_BOOLEAN	s1ap	16	0x4000	
+F	128-EEA3	s1ap.encryptionAlgorithms.EEA3	FT_BOOLEAN	s1ap	16	0x2000	
+F	Reserved	s1ap.encryptionAlgorithms.Reserved	FT_UINT16	s1ap	BASE_HEX	0x1fff	
+F	128-EIA1	s1ap.integrityProtectionAlgorithms.EIA1	FT_BOOLEAN	s1ap	16	0x8000	
+F	128-EIA2	s1ap.integrityProtectionAlgorithms.EIA2	FT_BOOLEAN	s1ap	16	0x4000	
+F	128-EIA3	s1ap.integrityProtectionAlgorithms.EIA3	FT_BOOLEAN	s1ap	16	0x2000	
+F	EIA7	s1ap.integrityProtectionAlgorithms.EIA7	FT_BOOLEAN	s1ap	16	0x200	
+F	Reserved	s1ap.integrityProtectionAlgorithms.Reserved	FT_UINT16	s1ap	BASE_HEX	0x1dff	
+F	Geographical Scope	s1ap.SerialNumber.gs	FT_UINT16	s1ap	BASE_DEC	0xc000	
+F	Message Code	s1ap.SerialNumber.msg_code	FT_UINT16	s1ap	BASE_DEC	0x3ff0	
+F	Update Number	s1ap.SerialNumber.upd_nb	FT_UINT16	s1ap	BASE_DEC	0xf	
+F	Warning Type Value	s1ap.WarningType.value	FT_UINT16	s1ap	BASE_DEC	0xfe00	
+F	Emergency User Alert	s1ap.WarningType.emergency_user_alert	FT_BOOLEAN	s1ap	16	0x100	
+F	Popup	s1ap.WarningType.popup	FT_BOOLEAN	s1ap	16	0x80	
+F	Number of Pages	s1ap.WarningMessageContents.nb_pages	FT_UINT8	s1ap	BASE_DEC	0x0	
+F	Decoded Page	s1ap.WarningMessageContents.decoded_page	FT_STRING	s1ap		0x0	
+F	M1	s1ap.measurementsToActivate.M1	FT_BOOLEAN	s1ap	8	0x80	
+F	M2	s1ap.measurementsToActivate.M2	FT_BOOLEAN	s1ap	8	0x40	
+F	M3	s1ap.measurementsToActivate.M3	FT_BOOLEAN	s1ap	8	0x20	
+F	M4	s1ap.measurementsToActivate.M4	FT_BOOLEAN	s1ap	8	0x10	
+F	M5	s1ap.measurementsToActivate.M5	FT_BOOLEAN	s1ap	8	0x8	
+F	LoggingOfM1FromEventTriggeredMeasurementReports	s1ap.measurementsToActivate.LoggingM1FromEventTriggered	FT_BOOLEAN	s1ap	8	0x4	
+F	M6	s1ap.measurementsToActivate.M6	FT_BOOLEAN	s1ap	8	0x2	
+F	M7	s1ap.measurementsToActivate.M7	FT_BOOLEAN	s1ap	8	0x1	
+F	GNSS	s1ap.MDT_Location_Info.GNSS	FT_BOOLEAN	s1ap	8	0x80	
+F	E-CID	s1ap.MDT_Location_Info.E_CID	FT_BOOLEAN	s1ap	8	0x40	
+F	Reserved	s1ap.MDT_Location_Info.Reserved	FT_UINT8	s1ap	BASE_HEX	0x3f	
+F	128-NEA1	s1ap.NRencryptionAlgorithms.NEA1	FT_BOOLEAN	s1ap	16	0x8000	
+F	128-NEA2	s1ap.NRencryptionAlgorithms.NEA2	FT_BOOLEAN	s1ap	16	0x4000	
+F	128-NEA3	s1ap.NRencryptionAlgorithms.NEA3	FT_BOOLEAN	s1ap	16	0x2000	
+F	Reserved	s1ap.NRencryptionAlgorithms.Reserved	FT_UINT16	s1ap	BASE_HEX	0x1fff	
+F	128-NIA1	s1ap.NRintegrityProtectionAlgorithms.NIA1	FT_BOOLEAN	s1ap	16	0x8000	
+F	128-NIA2	s1ap.NRintegrityProtectionAlgorithms.NIA2	FT_BOOLEAN	s1ap	16	0x4000	
+F	128-NIA3	s1ap.NRintegrityProtectionAlgorithms.NIA3	FT_BOOLEAN	s1ap	16	0x2000	
+F	Reserved	s1ap.NRintegrityProtectionAlgorithms.Reserved	FT_UINT16	s1ap	BASE_HEX	0x1fff	
+F	QoE Measurement for streaming service	s1ap.UE_Application_Layer_Measurement_Capability.QoE_Measurement_for_streaming_service	FT_BOOLEAN	s1ap	8	0x80	
+F	QoE Measurement for MTSI service	s1ap.UE_Application_Layer_Measurement_Capability.QoE_Measurement_for_MTSI_service	FT_BOOLEAN	s1ap	8	0x40	
+F	Reserved	s1ap.UE_Application_Layer_Measurement_Capability.Reserved	FT_UINT8	s1ap	BASE_HEX	0x3f	
+F	LEO	s1ap.rAT_RestrictionInformation.LEO	FT_BOOLEAN	s1ap	8	0x80	
+F	MEO	s1ap.rAT_RestrictionInformation.MEO	FT_BOOLEAN	s1ap	8	0x40	
+F	GEO	s1ap.rAT_RestrictionInformation.GEO	FT_BOOLEAN	s1ap	8	0x20	
+F	OTHERSAT	s1ap.rAT_RestrictionInformation.OTHERSAT	FT_BOOLEAN	s1ap	8	0x10	
+F	NR-LEO	s1ap.rAT_RestrictionInformation.NR_LEO	FT_BOOLEAN	s1ap	8	0x8	
+F	NR-MEO	s1ap.rAT_RestrictionInformation.NR_MEO	FT_BOOLEAN	s1ap	8	0x4	
+F	NR-GEO	s1ap.rAT_RestrictionInformation.NR_GEO	FT_BOOLEAN	s1ap	8	0x2	
+F	NR-OTHERSAT	s1ap.rAT_RestrictionInformation.NR_OTHERSAT	FT_BOOLEAN	s1ap	8	0x1	
+F	Additional-GUTI	s1ap.Additional_GUTI_element	FT_NONE	s1ap		0x0	
+F	AdditionalRRMPriorityIndex	s1ap.AdditionalRRMPriorityIndex	FT_BYTES	s1ap		0x0	
+F	AerialUEsubscriptionInformation	s1ap.AerialUEsubscriptionInformation	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	AssistanceDataForPaging	s1ap.AssistanceDataForPaging_element	FT_NONE	s1ap		0x0	
+F	Bearers-SubjectToStatusTransfer-Item	s1ap.Bearers_SubjectToStatusTransfer_Item_element	FT_NONE	s1ap		0x0	
+F	Bearers-SubjectToEarlyStatusTransfer-Item	s1ap.Bearers_SubjectToEarlyStatusTransfer_Item_element	FT_NONE	s1ap		0x0	
+F	Bearers-SubjectToDLDiscardingList	s1ap.Bearers_SubjectToDLDiscardingList	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	Bearers-SubjectToDLDiscarding-Item	s1ap.Bearers_SubjectToDLDiscarding_Item_element	FT_NONE	s1ap		0x0	
+F	BearerType	s1ap.BearerType	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	BluetoothMeasurementConfiguration	s1ap.BluetoothMeasurementConfiguration_element	FT_NONE	s1ap		0x0	
+F	BroadcastCancelledAreaList	s1ap.BroadcastCancelledAreaList	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	BroadcastCompletedAreaList	s1ap.BroadcastCompletedAreaList	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	Cause	s1ap.Cause	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	CellAccessMode	s1ap.CellAccessMode	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	CellIdentifierAndCELevelForCECapableUEs	s1ap.CellIdentifierAndCELevelForCECapableUEs_element	FT_NONE	s1ap		0x0	
+F	CE-mode-B-SupportIndicator	s1ap.CE_mode_B_SupportIndicator	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	Cdma2000PDU	s1ap.Cdma2000PDU	FT_BYTES	s1ap		0x0	
+F	Cdma2000RATType	s1ap.Cdma2000RATType	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	Cdma2000SectorID	s1ap.Cdma2000SectorID	FT_BYTES	s1ap		0x0	
+F	Cdma2000HOStatus	s1ap.Cdma2000HOStatus	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	Cdma2000HORequiredIndication	s1ap.Cdma2000HORequiredIndication	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	Cdma2000OneXSRVCCInfo	s1ap.Cdma2000OneXSRVCCInfo_element	FT_NONE	s1ap		0x0	
+F	Cdma2000OneXRAND	s1ap.Cdma2000OneXRAND	FT_BYTES	s1ap		0x0	
+F	CNDomain	s1ap.CNDomain	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	CNTypeRestrictions	s1ap.CNTypeRestrictions	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	ConcurrentWarningMessageIndicator	s1ap.ConcurrentWarningMessageIndicator	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	ConnectedengNBList	s1ap.ConnectedengNBList	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	ContextatSource	s1ap.ContextatSource_element	FT_NONE	s1ap		0x0	
+F	Correlation-ID	s1ap.Correlation_ID	FT_BYTES	s1ap		0x0	
+F	CSFallbackIndicator	s1ap.CSFallbackIndicator	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	AdditionalCSFallbackIndicator	s1ap.AdditionalCSFallbackIndicator	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	CSG-Id	s1ap.CSG_Id	FT_BYTES	s1ap		0x0	
+F	CSG-IdList	s1ap.CSG_IdList	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	CSGMembershipStatus	s1ap.CSGMembershipStatus	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	COUNTValueExtended	s1ap.COUNTValueExtended_element	FT_NONE	s1ap		0x0	
+F	COUNTvaluePDCP-SNlength18	s1ap.COUNTvaluePDCP_SNlength18_element	FT_NONE	s1ap		0x0	
+F	Coverage-Level	s1ap.Coverage_Level	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	CriticalityDiagnostics	s1ap.CriticalityDiagnostics_element	FT_NONE	s1ap		0x0	
+F	DAPSRequestInfo	s1ap.DAPSRequestInfo_element	FT_NONE	s1ap		0x0	
+F	DAPSResponseInfoList	s1ap.DAPSResponseInfoList	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	DAPSResponseInfoItem	s1ap.DAPSResponseInfoItem_element	FT_NONE	s1ap		0x0	
+F	DataCodingScheme	s1ap.DataCodingScheme	FT_BYTES	s1ap		0x0	
+F	DataSize	s1ap.DataSize	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	DCN-ID	s1ap.DCN_ID	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	ServedDCNs	s1ap.ServedDCNs	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	DL-CP-SecurityInformation	s1ap.DL_CP_SecurityInformation_element	FT_NONE	s1ap		0x0	
+F	Direct-Forwarding-Path-Availability	s1ap.Direct_Forwarding_Path_Availability	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	Data-Forwarding-Not-Possible	s1ap.Data_Forwarding_Not_Possible	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	DLNASPDUDeliveryAckRequest	s1ap.DLNASPDUDeliveryAckRequest	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	PWSfailedECGIList	s1ap.PWSfailedECGIList	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	EDT-Session	s1ap.EDT_Session	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	EmergencyAreaIDListForRestart	s1ap.EmergencyAreaIDListForRestart	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	EmergencyIndicator	s1ap.EmergencyIndicator	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	ENB-EarlyStatusTransfer-TransparentContainer	s1ap.ENB_EarlyStatusTransfer_TransparentContainer_element	FT_NONE	s1ap		0x0	
+F	Global-ENB-ID	s1ap.Global_ENB_ID_element	FT_NONE	s1ap		0x0	
+F	GUMMEIList	s1ap.GUMMEIList	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	ENB-StatusTransfer-TransparentContainer	s1ap.ENB_StatusTransfer_TransparentContainer_element	FT_NONE	s1ap		0x0	
+F	ENB-UE-S1AP-ID	s1ap.ENB_UE_S1AP_ID	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	ENBname	s1ap.ENBname	FT_STRING	s1ap		0x0	
+F	EN-DCSONConfigurationTransfer	s1ap.EN_DCSONConfigurationTransfer_element	FT_NONE	s1ap		0x0	
+F	EndIndication	s1ap.EndIndication	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	EnhancedCoverageRestricted	s1ap.EnhancedCoverageRestricted	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	CE-ModeBRestricted	s1ap.CE_ModeBRestricted	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	E-RABInformationListItem	s1ap.E_RABInformationListItem_element	FT_NONE	s1ap		0x0	
+F	E-RABList	s1ap.E_RABList	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	E-RABItem	s1ap.E_RABItem_element	FT_NONE	s1ap		0x0	
+F	E-RABLevelQoSParameters	s1ap.E_RABLevelQoSParameters_element	FT_NONE	s1ap		0x0	
+F	E-RABSecurityResultList	s1ap.E_RABSecurityResultList	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	E-RABSecurityResultItem	s1ap.E_RABSecurityResultItem_element	FT_NONE	s1ap		0x0	
+F	E-RABUsageReportItem	s1ap.E_RABUsageReportItem_element	FT_NONE	s1ap		0x0	
+F	Ethernet-Type	s1ap.Ethernet_Type	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	EUTRAN-CGI	s1ap.EUTRAN_CGI_element	FT_NONE	s1ap		0x0	
+F	EUTRANRoundTripDelayEstimationInfo	s1ap.EUTRANRoundTripDelayEstimationInfo	FT_UINT32	s1ap	BASE_CUSTOM	0x0	
+F	ExpectedUEBehaviour	s1ap.ExpectedUEBehaviour_element	FT_NONE	s1ap		0x0	
+F	ExtendedBitRate	s1ap.ExtendedBitRate	FT_UINT64	s1ap	BASE_DEC	0x0	
+F	ExtendedRepetitionPeriod	s1ap.ExtendedRepetitionPeriod	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	Extended-UEIdentityIndexValue	s1ap.Extended_UEIdentityIndexValue	FT_BYTES	s1ap		0x0	
+F	GUMMEI	s1ap.GUMMEI_element	FT_NONE	s1ap		0x0	
+F	GUMMEIType	s1ap.GUMMEIType	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	GWContextReleaseIndication	s1ap.GWContextReleaseIndication	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	HandoverFlag	s1ap.HandoverFlag	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	HandoverRestrictionList	s1ap.HandoverRestrictionList_element	FT_NONE	s1ap		0x0	
+F	HandoverType	s1ap.HandoverType	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	Masked-IMEISV	s1ap.Masked_IMEISV	FT_BYTES	s1ap		0x0	
+F	InformationOnRecommendedCellsAndENBsForPaging	s1ap.InformationOnRecommendedCellsAndENBsForPaging_element	FT_NONE	s1ap		0x0	
+F	IntersystemMeasurementConfiguration	s1ap.IntersystemMeasurementConfiguration_element	FT_NONE	s1ap		0x0	
+F	IntersystemSONConfigurationTransfer	s1ap.IntersystemSONConfigurationTransfer	FT_BYTES	s1ap		0x0	
+F	IMSvoiceEPSfallbackfrom5G	s1ap.IMSvoiceEPSfallbackfrom5G	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	IAB-Authorized	s1ap.IAB_Authorized	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	IAB-Node-Indication	s1ap.IAB_Node_Indication	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	IAB-Supported	s1ap.IAB_Supported	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	KillAllWarningMessages	s1ap.KillAllWarningMessages	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	LAI	s1ap.LAI_element	FT_NONE	s1ap		0x0	
+F	LastVisitedEUTRANCellInformation	s1ap.LastVisitedEUTRANCellInformation_element	FT_NONE	s1ap		0x0	
+F	LastVisitedPSCellList	s1ap.LastVisitedPSCellList	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	LastVisitedGERANCellInformation	s1ap.LastVisitedGERANCellInformation	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	LPPa-PDU	s1ap.LPPa_PDU	FT_BYTES	s1ap		0x0	
+F	LHN-ID	s1ap.LHN_ID	FT_STRING	s1ap		0x0	
+F	LoggedMBSFNMDT	s1ap.LoggedMBSFNMDT_element	FT_NONE	s1ap		0x0	
+F	LoggedMDTTrigger	s1ap.LoggedMDTTrigger	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	LTE-M-Indication	s1ap.LTE_M_Indication	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	LTE-NTN-TAI-Information	s1ap.LTE_NTN_TAI_Information_element	FT_NONE	s1ap		0x0	
+F	M3Configuration	s1ap.M3Configuration_element	FT_NONE	s1ap		0x0	
+F	M4Configuration	s1ap.M4Configuration_element	FT_NONE	s1ap		0x0	
+F	M4ReportAmountMDT	s1ap.M4ReportAmountMDT	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	M5Configuration	s1ap.M5Configuration_element	FT_NONE	s1ap		0x0	
+F	M5ReportAmountMDT	s1ap.M5ReportAmountMDT	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	M6Configuration	s1ap.M6Configuration_element	FT_NONE	s1ap		0x0	
+F	M6ReportAmountMDT	s1ap.M6ReportAmountMDT	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	M7Configuration	s1ap.M7Configuration_element	FT_NONE	s1ap		0x0	
+F	M7ReportAmountMDT	s1ap.M7ReportAmountMDT	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	MDT-Location-Info	s1ap.MDT_Location_Info	FT_BYTES	s1ap		0x0	
+F	MDT-Configuration	s1ap.MDT_Configuration_element	FT_NONE	s1ap		0x0	
+F	ManagementBasedMDTAllowed	s1ap.ManagementBasedMDTAllowed	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	MDTPLMNList	s1ap.MDTPLMNList	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	PrivacyIndicator	s1ap.PrivacyIndicator	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	MDTMode	s1ap.MDTMode	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	MessageIdentifier	s1ap.MessageIdentifier	FT_UINT16	s1ap	BASE_DEC	0x0	
+F	MobilityInformation	s1ap.MobilityInformation	FT_BYTES	s1ap		0x0	
+F	MMEname	s1ap.MMEname	FT_STRING	s1ap		0x0	
+F	MMERelaySupportIndicator	s1ap.MMERelaySupportIndicator	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	MME-Group-ID	s1ap.MME_Group_ID	FT_UINT16	s1ap	BASE_DEC_HEX	0x0	
+F	MME-UE-S1AP-ID	s1ap.MME_UE_S1AP_ID	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	MSClassmark2	s1ap.MSClassmark2	FT_BYTES	s1ap		0x0	
+F	MSClassmark3	s1ap.MSClassmark3	FT_BYTES	s1ap		0x0	
+F	MutingAvailabilityIndication	s1ap.MutingAvailabilityIndication	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	MutingPatternInformation	s1ap.MutingPatternInformation_element	FT_NONE	s1ap		0x0	
+F	MDT-ConfigurationNR	s1ap.MDT_ConfigurationNR	FT_BYTES	s1ap		0x0	
+F	NAS-PDU	s1ap.NAS_PDU	FT_BYTES	s1ap		0x0	
+F	NASSecurityParametersfromE-UTRAN	s1ap.NASSecurityParametersfromE_UTRAN	FT_BYTES	s1ap		0x0	
+F	NASSecurityParameterstoE-UTRAN	s1ap.NASSecurityParameterstoE_UTRAN	FT_BYTES	s1ap		0x0	
+F	NB-IoT-DefaultPagingDRX	s1ap.NB_IoT_DefaultPagingDRX	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	NB-IoT-PagingDRX	s1ap.NB_IoT_PagingDRX	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	NB-IoT-Paging-eDRXInformation	s1ap.NB_IoT_Paging_eDRXInformation_element	FT_NONE	s1ap		0x0	
+F	NB-IoT-RLF-Report-Container	s1ap.NB_IoT_RLF_Report_Container	FT_BYTES	s1ap		0x0	
+F	NB-IoT-UEIdentityIndexValue	s1ap.NB_IoT_UEIdentityIndexValue	FT_BYTES	s1ap		0x0	
+F	NotifySourceeNB	s1ap.NotifySourceeNB	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	NRrestrictioninEPSasSecondaryRAT	s1ap.NRrestrictioninEPSasSecondaryRAT	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	NRrestrictionin5GS	s1ap.NRrestrictionin5GS	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	NRUESecurityCapabilities	s1ap.NRUESecurityCapabilities_element	FT_NONE	s1ap		0x0	
+F	NumberofBroadcastRequest	s1ap.NumberofBroadcastRequest	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	NRV2XServicesAuthorized	s1ap.NRV2XServicesAuthorized_element	FT_NONE	s1ap		0x0	
+F	NRUESidelinkAggregateMaximumBitrate	s1ap.NRUESidelinkAggregateMaximumBitrate_element	FT_NONE	s1ap		0x0	
+F	OverloadResponse	s1ap.OverloadResponse	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	Packet-LossRate	s1ap.Packet_LossRate	FT_UINT32	s1ap	BASE_CUSTOM	0x0	
+F	Paging-eDRXInformation	s1ap.Paging_eDRXInformation_element	FT_NONE	s1ap		0x0	
+F	PagingDRX	s1ap.PagingDRX	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	PagingPriority	s1ap.PagingPriority	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	PagingCause	s1ap.PagingCause	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	PC5QoSParameters	s1ap.PC5QoSParameters_element	FT_NONE	s1ap		0x0	
+F	PendingDataIndication	s1ap.PendingDataIndication	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	PLMNidentity	s1ap.PLMNidentity	FT_BYTES	s1ap		0x0	
+F	ProSeAuthorized	s1ap.ProSeAuthorized_element	FT_NONE	s1ap		0x0	
+F	ProSeUEtoNetworkRelaying	s1ap.ProSeUEtoNetworkRelaying	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	PS-ServiceNotAvailable	s1ap.PS_ServiceNotAvailable	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	PSCellInformation	s1ap.PSCellInformation_element	FT_NONE	s1ap		0x0	
+F	RACSIndication	s1ap.RACSIndication	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	ReceiveStatusOfULPDCPSDUsExtended	s1ap.ReceiveStatusOfULPDCPSDUsExtended	FT_BYTES	s1ap		0x0	
+F	ReceiveStatusOfULPDCPSDUsPDCP-SNlength18	s1ap.ReceiveStatusOfULPDCPSDUsPDCP_SNlength18	FT_BYTES	s1ap		0x0	
+F	RecommendedCellItem	s1ap.RecommendedCellItem_element	FT_NONE	s1ap		0x0	
+F	RecommendedENBItem	s1ap.RecommendedENBItem_element	FT_NONE	s1ap		0x0	
+F	RelativeMMECapacity	s1ap.RelativeMMECapacity	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	RelayNode-Indicator	s1ap.RelayNode_Indicator	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	RAT-Restrictions	s1ap.RAT_Restrictions	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	RAT-Type	s1ap.RAT_Type	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	RequestType	s1ap.RequestType_element	FT_NONE	s1ap		0x0	
+F	RequestTypeAdditionalInfo	s1ap.RequestTypeAdditionalInfo	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	RepetitionPeriod	s1ap.RepetitionPeriod	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	RRC-Establishment-Cause	s1ap.RRC_Establishment_Cause	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	ECGIListForRestart	s1ap.ECGIListForRestart	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	Routing-ID	s1ap.Routing_ID	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	SecurityKey	s1ap.SecurityKey	FT_BYTES	s1ap		0x0	
+F	SecurityContext	s1ap.SecurityContext_element	FT_NONE	s1ap		0x0	
+F	SecondaryRATDataUsageRequest	s1ap.SecondaryRATDataUsageRequest	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	SecondaryRATDataUsageReportList	s1ap.SecondaryRATDataUsageReportList	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	SecondaryRATDataUsageReportItem	s1ap.SecondaryRATDataUsageReportItem_element	FT_NONE	s1ap		0x0	
+F	SecurityIndication	s1ap.SecurityIndication_element	FT_NONE	s1ap		0x0	
+F	SensorMeasurementConfiguration	s1ap.SensorMeasurementConfiguration_element	FT_NONE	s1ap		0x0	
+F	SerialNumber	s1ap.SerialNumber	FT_BYTES	s1ap		0x0	
+F	ServiceType	s1ap.ServiceType	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	SONInformationReport	s1ap.SONInformationReport	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	SONConfigurationTransfer	s1ap.SONConfigurationTransfer_element	FT_NONE	s1ap		0x0	
+F	SynchronisationInformation	s1ap.SynchronisationInformation_element	FT_NONE	s1ap		0x0	
+F	Source-ToTarget-TransparentContainer	s1ap.Source_ToTarget_TransparentContainer	FT_BYTES	s1ap		0x0	
+F	SRVCCOperationNotPossible	s1ap.SRVCCOperationNotPossible	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	SRVCCOperationPossible	s1ap.SRVCCOperationPossible	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	SRVCCHOIndication	s1ap.SRVCCHOIndication	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	SourceNodeID	s1ap.SourceNodeID	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	SourceeNB-ToTargeteNB-TransparentContainer	s1ap.SourceeNB_ToTargeteNB_TransparentContainer_element	FT_NONE	s1ap		0x0	
+F	ServedGUMMEIs	s1ap.ServedGUMMEIs	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	ServedPLMNs	s1ap.ServedPLMNs	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	SubscriberProfileIDforRFP	s1ap.SubscriberProfileIDforRFP	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	Subscription-Based-UE-DifferentiationInfo	s1ap.Subscription_Based_UE_DifferentiationInfo_element	FT_NONE	s1ap		0x0	
+F	SupportedTAs	s1ap.SupportedTAs	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	TimeSynchronisationInfo	s1ap.TimeSynchronisationInfo_element	FT_NONE	s1ap		0x0	
+F	S-TMSI	s1ap.S_TMSI_element	FT_NONE	s1ap		0x0	
+F	TAI	s1ap.TAI_element	FT_NONE	s1ap		0x0	
+F	TargetID	s1ap.TargetID	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	Global-RAN-NODE-ID	s1ap.Global_RAN_NODE_ID	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	TargeteNB-ToSourceeNB-TransparentContainer	s1ap.TargeteNB_ToSourceeNB_TransparentContainer_element	FT_NONE	s1ap		0x0	
+F	Target-ToSource-TransparentContainer	s1ap.Target_ToSource_TransparentContainer	FT_BYTES	s1ap		0x0	
+F	TimeBasedHandoverInformation	s1ap.TimeBasedHandoverInformation_element	FT_NONE	s1ap		0x0	
+F	TimeToWait	s1ap.TimeToWait	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	Time-UE-StayedInCell-EnhancedGranularity	s1ap.Time_UE_StayedInCell_EnhancedGranularity	FT_UINT32	s1ap	BASE_CUSTOM	0x0	
+F	TimeSinceSecondaryNodeRelease	s1ap.TimeSinceSecondaryNodeRelease	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	TransportInformation	s1ap.TransportInformation_element	FT_NONE	s1ap		0x0	
+F	TransportLayerAddress	s1ap.TransportLayerAddress	FT_BYTES	s1ap		0x0	
+F	TraceActivation	s1ap.TraceActivation_element	FT_NONE	s1ap		0x0	
+F	E-UTRAN-Trace-ID	s1ap.E_UTRAN_Trace_ID	FT_BYTES	s1ap		0x0	
+F	TrafficLoadReductionIndication	s1ap.TrafficLoadReductionIndication	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	TunnelInformation	s1ap.TunnelInformation_element	FT_NONE	s1ap		0x0	
+F	TAIListForRestart	s1ap.TAIListForRestart	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	UEAggregateMaximumBitrate	s1ap.UEAggregateMaximumBitrate_element	FT_NONE	s1ap		0x0	
+F	UEAppLayerMeasConfig	s1ap.UEAppLayerMeasConfig_element	FT_NONE	s1ap		0x0	
+F	UECapabilityInfoRequest	s1ap.UECapabilityInfoRequest	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	UE-RetentionInformation	s1ap.UE_RetentionInformation	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	UE-S1AP-IDs	s1ap.UE_S1AP_IDs	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	UE-associatedLogicalS1-ConnectionItem	s1ap.UE_associatedLogicalS1_ConnectionItem_element	FT_NONE	s1ap		0x0	
+F	UEIdentityIndexValue	s1ap.UEIdentityIndexValue	FT_BYTES	s1ap		0x0	
+F	UE-HistoryInformation	s1ap.UE_HistoryInformation	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	UE-HistoryInformationFromTheUE	s1ap.UE_HistoryInformationFromTheUE	FT_BYTES	s1ap		0x0	
+F	UEPagingID	s1ap.UEPagingID	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	UERadioCapability	s1ap.UERadioCapability	FT_BYTES	s1ap		0x0	
+F	UERadioCapabilityForPaging	s1ap.UERadioCapabilityForPaging	FT_BYTES	s1ap		0x0	
+F	UERadioCapabilityID	s1ap.UERadioCapabilityID	FT_BYTES	s1ap		0x0	
+F	UESecurityCapabilities	s1ap.UESecurityCapabilities_element	FT_NONE	s1ap		0x0	
+F	UESidelinkAggregateMaximumBitrate	s1ap.UESidelinkAggregateMaximumBitrate_element	FT_NONE	s1ap		0x0	
+F	UE-Usage-Type	s1ap.UE_Usage_Type	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	UL-CP-SecurityInformation	s1ap.UL_CP_SecurityInformation_element	FT_NONE	s1ap		0x0	
+F	UnlicensedSpectrumRestriction	s1ap.UnlicensedSpectrumRestriction	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	URI-Address	s1ap.URI_Address	FT_STRING	s1ap		0x0	
+F	UserLocationInformation	s1ap.UserLocationInformation_element	FT_NONE	s1ap		0x0	
+F	UEUserPlaneCIoTSupportIndicator	s1ap.UEUserPlaneCIoTSupportIndicator	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	UE-Application-Layer-Measurement-Capability	s1ap.UE_Application_Layer_Measurement_Capability	FT_BYTES	s1ap		0x0	
+F	VoiceSupportMatchIndicator	s1ap.VoiceSupportMatchIndicator	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	V2XServicesAuthorized	s1ap.V2XServicesAuthorized_element	FT_NONE	s1ap		0x0	
+F	WarningAreaCoordinates	s1ap.WarningAreaCoordinates	FT_BYTES	s1ap		0x0	
+F	WarningAreaList	s1ap.WarningAreaList	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	WarningType	s1ap.WarningType	FT_BYTES	s1ap		0x0	
+F	WarningSecurityInfo	s1ap.WarningSecurityInfo	FT_BYTES	s1ap		0x0	
+F	WarningMessageContents	s1ap.WarningMessageContents	FT_BYTES	s1ap		0x0	
+F	WLANMeasurementConfiguration	s1ap.WLANMeasurementConfiguration_element	FT_NONE	s1ap		0x0	
+F	WUS-Assistance-Information	s1ap.WUS_Assistance_Information_element	FT_NONE	s1ap		0x0	
+F	X2TNLConfigurationInfo	s1ap.X2TNLConfigurationInfo_element	FT_NONE	s1ap		0x0	
+F	ENBX2ExtTLAs	s1ap.ENBX2ExtTLAs	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	ENBIndirectX2TransportLayerAddresses	s1ap.ENBIndirectX2TransportLayerAddresses	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	HandoverRequired	s1ap.HandoverRequired_element	FT_NONE	s1ap		0x0	
+F	HandoverCommand	s1ap.HandoverCommand_element	FT_NONE	s1ap		0x0	
+F	E-RABSubjecttoDataForwardingList	s1ap.E_RABSubjecttoDataForwardingList	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	E-RABDataForwardingItem	s1ap.E_RABDataForwardingItem_element	FT_NONE	s1ap		0x0	
+F	HandoverPreparationFailure	s1ap.HandoverPreparationFailure_element	FT_NONE	s1ap		0x0	
+F	HandoverRequest	s1ap.HandoverRequest_element	FT_NONE	s1ap		0x0	
+F	E-RABToBeSetupListHOReq	s1ap.E_RABToBeSetupListHOReq	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	E-RABToBeSetupItemHOReq	s1ap.E_RABToBeSetupItemHOReq_element	FT_NONE	s1ap		0x0	
+F	HandoverRequestAcknowledge	s1ap.HandoverRequestAcknowledge_element	FT_NONE	s1ap		0x0	
+F	E-RABAdmittedList	s1ap.E_RABAdmittedList	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	E-RABAdmittedItem	s1ap.E_RABAdmittedItem_element	FT_NONE	s1ap		0x0	
+F	E-RABFailedtoSetupListHOReqAck	s1ap.E_RABFailedtoSetupListHOReqAck	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	E-RABFailedToSetupItemHOReqAck	s1ap.E_RABFailedToSetupItemHOReqAck_element	FT_NONE	s1ap		0x0	
+F	HandoverFailure	s1ap.HandoverFailure_element	FT_NONE	s1ap		0x0	
+F	HandoverNotify	s1ap.HandoverNotify_element	FT_NONE	s1ap		0x0	
+F	PathSwitchRequest	s1ap.PathSwitchRequest_element	FT_NONE	s1ap		0x0	
+F	E-RABToBeSwitchedDLList	s1ap.E_RABToBeSwitchedDLList	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	E-RABToBeSwitchedDLItem	s1ap.E_RABToBeSwitchedDLItem_element	FT_NONE	s1ap		0x0	
+F	PathSwitchRequestAcknowledge	s1ap.PathSwitchRequestAcknowledge_element	FT_NONE	s1ap		0x0	
+F	E-RABToBeSwitchedULList	s1ap.E_RABToBeSwitchedULList	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	E-RABToBeSwitchedULItem	s1ap.E_RABToBeSwitchedULItem_element	FT_NONE	s1ap		0x0	
+F	E-RABToBeUpdatedList	s1ap.E_RABToBeUpdatedList	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	E-RABToBeUpdatedItem	s1ap.E_RABToBeUpdatedItem_element	FT_NONE	s1ap		0x0	
+F	PathSwitchRequestFailure	s1ap.PathSwitchRequestFailure_element	FT_NONE	s1ap		0x0	
+F	HandoverCancel	s1ap.HandoverCancel_element	FT_NONE	s1ap		0x0	
+F	HandoverCancelAcknowledge	s1ap.HandoverCancelAcknowledge_element	FT_NONE	s1ap		0x0	
+F	HandoverSuccess	s1ap.HandoverSuccess_element	FT_NONE	s1ap		0x0	
+F	ENBEarlyStatusTransfer	s1ap.ENBEarlyStatusTransfer_element	FT_NONE	s1ap		0x0	
+F	MMEEarlyStatusTransfer	s1ap.MMEEarlyStatusTransfer_element	FT_NONE	s1ap		0x0	
+F	E-RABSetupRequest	s1ap.E_RABSetupRequest_element	FT_NONE	s1ap		0x0	
+F	E-RABToBeSetupListBearerSUReq	s1ap.E_RABToBeSetupListBearerSUReq	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	E-RABToBeSetupItemBearerSUReq	s1ap.E_RABToBeSetupItemBearerSUReq_element	FT_NONE	s1ap		0x0	
+F	E-RABSetupResponse	s1ap.E_RABSetupResponse_element	FT_NONE	s1ap		0x0	
+F	E-RABSetupListBearerSURes	s1ap.E_RABSetupListBearerSURes	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	E-RABSetupItemBearerSURes	s1ap.E_RABSetupItemBearerSURes_element	FT_NONE	s1ap		0x0	
+F	E-RABModifyRequest	s1ap.E_RABModifyRequest_element	FT_NONE	s1ap		0x0	
+F	E-RABToBeModifiedListBearerModReq	s1ap.E_RABToBeModifiedListBearerModReq	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	E-RABToBeModifiedItemBearerModReq	s1ap.E_RABToBeModifiedItemBearerModReq_element	FT_NONE	s1ap		0x0	
+F	E-RABModifyResponse	s1ap.E_RABModifyResponse_element	FT_NONE	s1ap		0x0	
+F	E-RABModifyListBearerModRes	s1ap.E_RABModifyListBearerModRes	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	E-RABModifyItemBearerModRes	s1ap.E_RABModifyItemBearerModRes_element	FT_NONE	s1ap		0x0	
+F	E-RABReleaseCommand	s1ap.E_RABReleaseCommand_element	FT_NONE	s1ap		0x0	
+F	E-RABReleaseResponse	s1ap.E_RABReleaseResponse_element	FT_NONE	s1ap		0x0	
+F	E-RABReleaseListBearerRelComp	s1ap.E_RABReleaseListBearerRelComp	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	E-RABReleaseItemBearerRelComp	s1ap.E_RABReleaseItemBearerRelComp_element	FT_NONE	s1ap		0x0	
+F	E-RABReleaseIndication	s1ap.E_RABReleaseIndication_element	FT_NONE	s1ap		0x0	
+F	InitialContextSetupRequest	s1ap.InitialContextSetupRequest_element	FT_NONE	s1ap		0x0	
+F	E-RABToBeSetupListCtxtSUReq	s1ap.E_RABToBeSetupListCtxtSUReq	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	E-RABToBeSetupItemCtxtSUReq	s1ap.E_RABToBeSetupItemCtxtSUReq_element	FT_NONE	s1ap		0x0	
+F	InitialContextSetupResponse	s1ap.InitialContextSetupResponse_element	FT_NONE	s1ap		0x0	
+F	E-RABSetupListCtxtSURes	s1ap.E_RABSetupListCtxtSURes	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	E-RABSetupItemCtxtSURes	s1ap.E_RABSetupItemCtxtSURes_element	FT_NONE	s1ap		0x0	
+F	InitialContextSetupFailure	s1ap.InitialContextSetupFailure_element	FT_NONE	s1ap		0x0	
+F	Paging	s1ap.Paging_element	FT_NONE	s1ap		0x0	
+F	TAIList	s1ap.TAIList	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	TAIItem	s1ap.TAIItem_element	FT_NONE	s1ap		0x0	
+F	UEContextReleaseRequest	s1ap.UEContextReleaseRequest_element	FT_NONE	s1ap		0x0	
+F	UEContextReleaseCommand	s1ap.UEContextReleaseCommand_element	FT_NONE	s1ap		0x0	
+F	UEContextReleaseComplete	s1ap.UEContextReleaseComplete_element	FT_NONE	s1ap		0x0	
+F	UEContextModificationRequest	s1ap.UEContextModificationRequest_element	FT_NONE	s1ap		0x0	
+F	UEContextModificationResponse	s1ap.UEContextModificationResponse_element	FT_NONE	s1ap		0x0	
+F	UEContextModificationFailure	s1ap.UEContextModificationFailure_element	FT_NONE	s1ap		0x0	
+F	UERadioCapabilityMatchRequest	s1ap.UERadioCapabilityMatchRequest_element	FT_NONE	s1ap		0x0	
+F	UERadioCapabilityMatchResponse	s1ap.UERadioCapabilityMatchResponse_element	FT_NONE	s1ap		0x0	
+F	DownlinkNASTransport	s1ap.DownlinkNASTransport_element	FT_NONE	s1ap		0x0	
+F	InitialUEMessage	s1ap.InitialUEMessage_element	FT_NONE	s1ap		0x0	
+F	UplinkNASTransport	s1ap.UplinkNASTransport_element	FT_NONE	s1ap		0x0	
+F	NASNonDeliveryIndication	s1ap.NASNonDeliveryIndication_element	FT_NONE	s1ap		0x0	
+F	RerouteNASRequest	s1ap.RerouteNASRequest_element	FT_NONE	s1ap		0x0	
+F	S1-Message	s1ap.S1_Message	FT_BYTES	s1ap		0x0	
+F	NASDeliveryIndication	s1ap.NASDeliveryIndication_element	FT_NONE	s1ap		0x0	
+F	Reset	s1ap.Reset_element	FT_NONE	s1ap		0x0	
+F	ResetType	s1ap.ResetType	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	ResetAcknowledge	s1ap.ResetAcknowledge_element	FT_NONE	s1ap		0x0	
+F	UE-associatedLogicalS1-ConnectionListResAck	s1ap.UE_associatedLogicalS1_ConnectionListResAck	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	ErrorIndication	s1ap.ErrorIndication_element	FT_NONE	s1ap		0x0	
+F	S1SetupRequest	s1ap.S1SetupRequest_element	FT_NONE	s1ap		0x0	
+F	S1SetupResponse	s1ap.S1SetupResponse_element	FT_NONE	s1ap		0x0	
+F	S1SetupFailure	s1ap.S1SetupFailure_element	FT_NONE	s1ap		0x0	
+F	ENBConfigurationUpdate	s1ap.ENBConfigurationUpdate_element	FT_NONE	s1ap		0x0	
+F	ENBConfigurationUpdateAcknowledge	s1ap.ENBConfigurationUpdateAcknowledge_element	FT_NONE	s1ap		0x0	
+F	ENBConfigurationUpdateFailure	s1ap.ENBConfigurationUpdateFailure_element	FT_NONE	s1ap		0x0	
+F	MMEConfigurationUpdate	s1ap.MMEConfigurationUpdate_element	FT_NONE	s1ap		0x0	
+F	MMEConfigurationUpdateAcknowledge	s1ap.MMEConfigurationUpdateAcknowledge_element	FT_NONE	s1ap		0x0	
+F	MMEConfigurationUpdateFailure	s1ap.MMEConfigurationUpdateFailure_element	FT_NONE	s1ap		0x0	
+F	DownlinkS1cdma2000tunnelling	s1ap.DownlinkS1cdma2000tunnelling_element	FT_NONE	s1ap		0x0	
+F	UplinkS1cdma2000tunnelling	s1ap.UplinkS1cdma2000tunnelling_element	FT_NONE	s1ap		0x0	
+F	UECapabilityInfoIndication	s1ap.UECapabilityInfoIndication_element	FT_NONE	s1ap		0x0	
+F	ENBStatusTransfer	s1ap.ENBStatusTransfer_element	FT_NONE	s1ap		0x0	
+F	MMEStatusTransfer	s1ap.MMEStatusTransfer_element	FT_NONE	s1ap		0x0	
+F	TraceStart	s1ap.TraceStart_element	FT_NONE	s1ap		0x0	
+F	TraceFailureIndication	s1ap.TraceFailureIndication_element	FT_NONE	s1ap		0x0	
+F	DeactivateTrace	s1ap.DeactivateTrace_element	FT_NONE	s1ap		0x0	
+F	CellTrafficTrace	s1ap.CellTrafficTrace_element	FT_NONE	s1ap		0x0	
+F	LocationReportingControl	s1ap.LocationReportingControl_element	FT_NONE	s1ap		0x0	
+F	LocationReportingFailureIndication	s1ap.LocationReportingFailureIndication_element	FT_NONE	s1ap		0x0	
+F	LocationReport	s1ap.LocationReport_element	FT_NONE	s1ap		0x0	
+F	OverloadStart	s1ap.OverloadStart_element	FT_NONE	s1ap		0x0	
+F	OverloadStop	s1ap.OverloadStop_element	FT_NONE	s1ap		0x0	
+F	WriteReplaceWarningRequest	s1ap.WriteReplaceWarningRequest_element	FT_NONE	s1ap		0x0	
+F	WriteReplaceWarningResponse	s1ap.WriteReplaceWarningResponse_element	FT_NONE	s1ap		0x0	
+F	ENBDirectInformationTransfer	s1ap.ENBDirectInformationTransfer_element	FT_NONE	s1ap		0x0	
+F	Inter-SystemInformationTransferType	s1ap.Inter_SystemInformationTransferType	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	MMEDirectInformationTransfer	s1ap.MMEDirectInformationTransfer_element	FT_NONE	s1ap		0x0	
+F	ENBConfigurationTransfer	s1ap.ENBConfigurationTransfer_element	FT_NONE	s1ap		0x0	
+F	MMEConfigurationTransfer	s1ap.MMEConfigurationTransfer_element	FT_NONE	s1ap		0x0	
+F	PrivateMessage	s1ap.PrivateMessage_element	FT_NONE	s1ap		0x0	
+F	KillRequest	s1ap.KillRequest_element	FT_NONE	s1ap		0x0	
+F	KillResponse	s1ap.KillResponse_element	FT_NONE	s1ap		0x0	
+F	PWSRestartIndication	s1ap.PWSRestartIndication_element	FT_NONE	s1ap		0x0	
+F	PWSFailureIndication	s1ap.PWSFailureIndication_element	FT_NONE	s1ap		0x0	
+F	DownlinkUEAssociatedLPPaTransport	s1ap.DownlinkUEAssociatedLPPaTransport_element	FT_NONE	s1ap		0x0	
+F	UplinkUEAssociatedLPPaTransport	s1ap.UplinkUEAssociatedLPPaTransport_element	FT_NONE	s1ap		0x0	
+F	DownlinkNonUEAssociatedLPPaTransport	s1ap.DownlinkNonUEAssociatedLPPaTransport_element	FT_NONE	s1ap		0x0	
+F	UplinkNonUEAssociatedLPPaTransport	s1ap.UplinkNonUEAssociatedLPPaTransport_element	FT_NONE	s1ap		0x0	
+F	E-RABModificationIndication	s1ap.E_RABModificationIndication_element	FT_NONE	s1ap		0x0	
+F	E-RABToBeModifiedListBearerModInd	s1ap.E_RABToBeModifiedListBearerModInd	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	E-RABToBeModifiedItemBearerModInd	s1ap.E_RABToBeModifiedItemBearerModInd_element	FT_NONE	s1ap		0x0	
+F	E-RABNotToBeModifiedListBearerModInd	s1ap.E_RABNotToBeModifiedListBearerModInd	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	E-RABNotToBeModifiedItemBearerModInd	s1ap.E_RABNotToBeModifiedItemBearerModInd_element	FT_NONE	s1ap		0x0	
+F	CSGMembershipInfo	s1ap.CSGMembershipInfo_element	FT_NONE	s1ap		0x0	
+F	E-RABModificationConfirm	s1ap.E_RABModificationConfirm_element	FT_NONE	s1ap		0x0	
+F	E-RABModifyListBearerModConf	s1ap.E_RABModifyListBearerModConf	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	E-RABModifyItemBearerModConf	s1ap.E_RABModifyItemBearerModConf_element	FT_NONE	s1ap		0x0	
+F	UEContextModificationIndication	s1ap.UEContextModificationIndication_element	FT_NONE	s1ap		0x0	
+F	UEContextModificationConfirm	s1ap.UEContextModificationConfirm_element	FT_NONE	s1ap		0x0	
+F	UEContextSuspendRequest	s1ap.UEContextSuspendRequest_element	FT_NONE	s1ap		0x0	
+F	UEContextSuspendResponse	s1ap.UEContextSuspendResponse_element	FT_NONE	s1ap		0x0	
+F	UEContextResumeRequest	s1ap.UEContextResumeRequest_element	FT_NONE	s1ap		0x0	
+F	E-RABFailedToResumeListResumeReq	s1ap.E_RABFailedToResumeListResumeReq	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	E-RABFailedToResumeItemResumeReq	s1ap.E_RABFailedToResumeItemResumeReq_element	FT_NONE	s1ap		0x0	
+F	UEContextResumeResponse	s1ap.UEContextResumeResponse_element	FT_NONE	s1ap		0x0	
+F	E-RABFailedToResumeListResumeRes	s1ap.E_RABFailedToResumeListResumeRes	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	E-RABFailedToResumeItemResumeRes	s1ap.E_RABFailedToResumeItemResumeRes_element	FT_NONE	s1ap		0x0	
+F	UEContextResumeFailure	s1ap.UEContextResumeFailure_element	FT_NONE	s1ap		0x0	
+F	ConnectionEstablishmentIndication	s1ap.ConnectionEstablishmentIndication_element	FT_NONE	s1ap		0x0	
+F	RetrieveUEInformation	s1ap.RetrieveUEInformation_element	FT_NONE	s1ap		0x0	
+F	UEInformationTransfer	s1ap.UEInformationTransfer_element	FT_NONE	s1ap		0x0	
+F	ENBCPRelocationIndication	s1ap.ENBCPRelocationIndication_element	FT_NONE	s1ap		0x0	
+F	MMECPRelocationIndication	s1ap.MMECPRelocationIndication_element	FT_NONE	s1ap		0x0	
+F	SecondaryRATDataUsageReport	s1ap.SecondaryRATDataUsageReport_element	FT_NONE	s1ap		0x0	
+F	UERadioCapabilityIDMappingRequest	s1ap.UERadioCapabilityIDMappingRequest_element	FT_NONE	s1ap		0x0	
+F	UERadioCapabilityIDMappingResponse	s1ap.UERadioCapabilityIDMappingResponse_element	FT_NONE	s1ap		0x0	
+F	S1AP-PDU	s1ap.S1AP_PDU	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	SONtransferApplicationIdentity	s1ap.SONtransferApplicationIdentity	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	SONtransferRequestContainer	s1ap.SONtransferRequestContainer	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	SONtransferResponseContainer	s1ap.SONtransferResponseContainer	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	SONtransferCause	s1ap.SONtransferCause	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	local	s1ap.local	FT_UINT32	s1ap	BASE_DEC	0x0	INTEGER_0_65535
+F	global	s1ap.global	FT_OID	s1ap		0x0	
+F	ProtocolIE-Field	s1ap.ProtocolIE_Field_element	FT_NONE	s1ap		0x0	
+F	id	s1ap.id	FT_UINT32	s1ap	BASE_DEC	0x0	ProtocolIE_ID
+F	criticality	s1ap.criticality	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	value	s1ap.value_element	FT_NONE	s1ap		0x0	T_ie_field_value
+F	ProtocolIE-SingleContainer	s1ap.ProtocolIE_SingleContainer_element	FT_NONE	s1ap		0x0	
+F	ProtocolExtensionField	s1ap.ProtocolExtensionField_element	FT_NONE	s1ap		0x0	
+F	extensionValue	s1ap.extensionValue_element	FT_NONE	s1ap		0x0	
+F	PrivateIE-Field	s1ap.PrivateIE_Field_element	FT_NONE	s1ap		0x0	
+F	gUMMEI	s1ap.gUMMEI_element	FT_NONE	s1ap		0x0	
+F	m-TMSI	s1ap.m_TMSI	FT_UINT32	s1ap	BASE_DEC_HEX	0x0	
+F	iE-Extensions	s1ap.iE_Extensions	FT_UINT32	s1ap	BASE_DEC	0x0	ProtocolExtensionContainer
+F	cellBased	s1ap.cellBased_element	FT_NONE	s1ap		0x0	CellBasedMDT
+F	tABased	s1ap.tABased_element	FT_NONE	s1ap		0x0	TABasedMDT
+F	pLMNWide	s1ap.pLMNWide_element	FT_NONE	s1ap		0x0	
+F	tAIBased	s1ap.tAIBased_element	FT_NONE	s1ap		0x0	TAIBasedMDT
+F	pLMNAreaBased	s1ap.pLMNAreaBased_element	FT_NONE	s1ap		0x0	PLMNAreaBasedQMC
+F	priorityLevel	s1ap.priorityLevel	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	pre-emptionCapability	s1ap.pre_emptionCapability	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	pre-emptionVulnerability	s1ap.pre_emptionVulnerability	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	cellIdentifierAndCELevelForCECapableUEs	s1ap.cellIdentifierAndCELevelForCECapableUEs_element	FT_NONE	s1ap		0x0	
+F	assistanceDataForRecommendedCells	s1ap.assistanceDataForRecommendedCells_element	FT_NONE	s1ap		0x0	
+F	assistanceDataForCECapableUEs	s1ap.assistanceDataForCECapableUEs_element	FT_NONE	s1ap		0x0	
+F	pagingAttemptInformation	s1ap.pagingAttemptInformation_element	FT_NONE	s1ap		0x0	
+F	recommendedCellsForPaging	s1ap.recommendedCellsForPaging_element	FT_NONE	s1ap		0x0	
+F	e-RAB-ID	s1ap.e_RAB_ID	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	uL-COUNTvalue	s1ap.uL_COUNTvalue_element	FT_NONE	s1ap		0x0	COUNTvalue
+F	dL-COUNTvalue	s1ap.dL_COUNTvalue_element	FT_NONE	s1ap		0x0	COUNTvalue
+F	receiveStatusofULPDCPSDUs	s1ap.receiveStatusofULPDCPSDUs	FT_BYTES	s1ap		0x0	
+F	dLCOUNT-PDCP-SNlength	s1ap.dLCOUNT_PDCP_SNlength	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	dL-Discarding	s1ap.dL_Discarding	FT_UINT32	s1ap	BASE_DEC	0x0	DLDiscarding
+F	bluetoothMeasConfig	s1ap.bluetoothMeasConfig	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	bluetoothMeasConfigNameList	s1ap.bluetoothMeasConfigNameList	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	bt-rssi	s1ap.bt_rssi	FT_UINT32	s1ap	BASE_DEC	0x0	T_bt_rssi
+F	BluetoothName	s1ap.BluetoothName	FT_STRING	s1ap		0x0	
+F	cellID-Cancelled	s1ap.cellID_Cancelled	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	tAI-Cancelled	s1ap.tAI_Cancelled	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	emergencyAreaID-Cancelled	s1ap.emergencyAreaID_Cancelled	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	cellID-Broadcast	s1ap.cellID_Broadcast	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	tAI-Broadcast	s1ap.tAI_Broadcast	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	emergencyAreaID-Broadcast	s1ap.emergencyAreaID_Broadcast	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	CancelledCellinEAI-Item	s1ap.CancelledCellinEAI_Item_element	FT_NONE	s1ap		0x0	
+F	eCGI	s1ap.eCGI_element	FT_NONE	s1ap		0x0	EUTRAN_CGI
+F	numberOfBroadcasts	s1ap.numberOfBroadcasts	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	CancelledCellinTAI-Item	s1ap.CancelledCellinTAI_Item_element	FT_NONE	s1ap		0x0	
+F	radioNetwork	s1ap.radioNetwork	FT_UINT32	s1ap	BASE_DEC	0x0	CauseRadioNetwork
+F	transport	s1ap.transport	FT_UINT32	s1ap	BASE_DEC	0x0	CauseTransport
+F	nas	s1ap.nas	FT_UINT32	s1ap	BASE_DEC	0x0	CauseNas
+F	protocol	s1ap.protocol	FT_UINT32	s1ap	BASE_DEC	0x0	CauseProtocol
+F	misc	s1ap.misc	FT_UINT32	s1ap	BASE_DEC	0x0	CauseMisc
+F	global-Cell-ID	s1ap.global_Cell_ID_element	FT_NONE	s1ap		0x0	EUTRAN_CGI
+F	cELevel	s1ap.cELevel	FT_BYTES	s1ap		0x0	
+F	CellID-Broadcast-Item	s1ap.CellID_Broadcast_Item_element	FT_NONE	s1ap		0x0	
+F	CellID-Cancelled-Item	s1ap.CellID_Cancelled_Item_element	FT_NONE	s1ap		0x0	
+F	cellIdListforMDT	s1ap.cellIdListforMDT	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	cellIdListforQMC	s1ap.cellIdListforQMC	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	cdma2000OneXMEID	s1ap.cdma2000OneXMEID	FT_BYTES	s1ap		0x0	
+F	cdma2000OneXMSI	s1ap.cdma2000OneXMSI	FT_BYTES	s1ap		0x0	
+F	cdma2000OneXPilot	s1ap.cdma2000OneXPilot	FT_BYTES	s1ap		0x0	
+F	cell-Size	s1ap.cell_Size	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	pLMNidentity	s1ap.pLMNidentity	FT_BYTES	s1ap		0x0	
+F	lAC	s1ap.lAC	FT_UINT16	s1ap	BASE_DEC_HEX	0x0	
+F	cI	s1ap.cI	FT_BYTES	s1ap		0x0	
+F	rAC	s1ap.rAC	FT_UINT8	s1ap	BASE_DEC_HEX	0x0	
+F	CNTypeRestrictions-Item	s1ap.CNTypeRestrictions_Item_element	FT_NONE	s1ap		0x0	
+F	pLMN-Identity	s1ap.pLMN_Identity	FT_BYTES	s1ap		0x0	PLMNidentity
+F	cNType	s1ap.cNType	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	ConnectedengNBItem	s1ap.ConnectedengNBItem_element	FT_NONE	s1ap		0x0	
+F	en-gNB-ID	s1ap.en_gNB_ID	FT_BYTES	s1ap		0x0	
+F	supportedTAs	s1ap.supportedTAs	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	sourceNG-RAN-node-ID	s1ap.sourceNG_RAN_node_ID	FT_UINT32	s1ap	BASE_DEC	0x0	Global_RAN_NODE_ID
+F	rAN-UE-NGAP-ID	s1ap.rAN_UE_NGAP_ID	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	CSG-IdList-Item	s1ap.CSG_IdList_Item_element	FT_NONE	s1ap		0x0	
+F	cSG-Id	s1ap.cSG_Id	FT_BYTES	s1ap		0x0	
+F	pDCP-SN	s1ap.pDCP_SN	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	hFN	s1ap.hFN	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	pDCP-SNExtended	s1ap.pDCP_SNExtended	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	hFNModified	s1ap.hFNModified	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	pDCP-SNlength18	s1ap.pDCP_SNlength18	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	hFNforPDCP-SNlength18	s1ap.hFNforPDCP_SNlength18	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	procedureCode	s1ap.procedureCode	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	triggeringMessage	s1ap.triggeringMessage	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	procedureCriticality	s1ap.procedureCriticality	FT_UINT32	s1ap	BASE_DEC	0x0	Criticality
+F	iEsCriticalityDiagnostics	s1ap.iEsCriticalityDiagnostics	FT_UINT32	s1ap	BASE_DEC	0x0	CriticalityDiagnostics_IE_List
+F	CriticalityDiagnostics-IE-Item	s1ap.CriticalityDiagnostics_IE_Item_element	FT_NONE	s1ap		0x0	
+F	iECriticality	s1ap.iECriticality	FT_UINT32	s1ap	BASE_DEC	0x0	Criticality
+F	iE-ID	s1ap.iE_ID	FT_UINT32	s1ap	BASE_DEC	0x0	ProtocolIE_ID
+F	typeOfError	s1ap.typeOfError	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	dAPSIndicator	s1ap.dAPSIndicator	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	dAPSResponseInfo	s1ap.dAPSResponseInfo_element	FT_NONE	s1ap		0x0	
+F	dapsresponseindicator	s1ap.dapsresponseindicator	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	ServedDCNsItem	s1ap.ServedDCNsItem_element	FT_NONE	s1ap		0x0	
+F	dCN-ID	s1ap.dCN_ID	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	relativeDCNCapacity	s1ap.relativeDCNCapacity	FT_UINT32	s1ap	BASE_DEC	0x0	RelativeMMECapacity
+F	dl-NAS-MAC	s1ap.dl_NAS_MAC	FT_BYTES	s1ap		0x0	
+F	dLCOUNTValuePDCP-SNlength12	s1ap.dLCOUNTValuePDCP_SNlength12_element	FT_NONE	s1ap		0x0	COUNTvalue
+F	dLCOUNTValuePDCP-SNlength15	s1ap.dLCOUNTValuePDCP_SNlength15_element	FT_NONE	s1ap		0x0	COUNTValueExtended
+F	dLCOUNTValuePDCP-SNlength18	s1ap.dLCOUNTValuePDCP_SNlength18_element	FT_NONE	s1ap		0x0	COUNTvaluePDCP_SNlength18
+F	discardDLCOUNTValuePDCP-SNlength12	s1ap.discardDLCOUNTValuePDCP_SNlength12_element	FT_NONE	s1ap		0x0	COUNTvalue
+F	discardDLCOUNTValuePDCP-SNlength15	s1ap.discardDLCOUNTValuePDCP_SNlength15_element	FT_NONE	s1ap		0x0	COUNTValueExtended
+F	discardDLCOUNTValuePDCP-SNlength18	s1ap.discardDLCOUNTValuePDCP_SNlength18_element	FT_NONE	s1ap		0x0	COUNTvaluePDCP_SNlength18
+F	EmergencyAreaID	s1ap.EmergencyAreaID	FT_BYTES	s1ap		0x0	
+F	EmergencyAreaID-Broadcast-Item	s1ap.EmergencyAreaID_Broadcast_Item_element	FT_NONE	s1ap		0x0	
+F	emergencyAreaID	s1ap.emergencyAreaID	FT_BYTES	s1ap		0x0	
+F	completedCellinEAI	s1ap.completedCellinEAI	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	EmergencyAreaID-Cancelled-Item	s1ap.EmergencyAreaID_Cancelled_Item_element	FT_NONE	s1ap		0x0	
+F	cancelledCellinEAI	s1ap.cancelledCellinEAI	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	CompletedCellinEAI-Item	s1ap.CompletedCellinEAI_Item_element	FT_NONE	s1ap		0x0	
+F	bearers-SubjectToEarlyStatusTransferList	s1ap.bearers_SubjectToEarlyStatusTransferList	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	macroENB-ID	s1ap.macroENB_ID	FT_BYTES	s1ap		0x0	BIT_STRING_SIZE_20
+F	homeENB-ID	s1ap.homeENB_ID	FT_BYTES	s1ap		0x0	BIT_STRING_SIZE_28
+F	short-macroENB-ID	s1ap.short_macroENB_ID	FT_BYTES	s1ap		0x0	BIT_STRING_SIZE_18
+F	long-macroENB-ID	s1ap.long_macroENB_ID	FT_BYTES	s1ap		0x0	BIT_STRING_SIZE_21
+F	lAI	s1ap.lAI_element	FT_NONE	s1ap		0x0	
+F	eNB-ID	s1ap.eNB_ID	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	bearers-SubjectToStatusTransferList	s1ap.bearers_SubjectToStatusTransferList	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	transfertype	s1ap.transfertype	FT_UINT32	s1ap	BASE_DEC	0x0	EN_DCSONTransferType
+F	sONInformation	s1ap.sONInformation	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	x2TNLConfigInfo	s1ap.x2TNLConfigInfo_element	FT_NONE	s1ap		0x0	X2TNLConfigurationInfo
+F	request	s1ap.request_element	FT_NONE	s1ap		0x0	EN_DCTransferTypeRequest
+F	reply	s1ap.reply_element	FT_NONE	s1ap		0x0	EN_DCTransferTypeReply
+F	sourceeNB	s1ap.sourceeNB_element	FT_NONE	s1ap		0x0	EN_DCSONeNBIdentification
+F	targetengNB	s1ap.targetengNB_element	FT_NONE	s1ap		0x0	EN_DCSONengNBIdentification
+F	targeteNB	s1ap.targeteNB_element	FT_NONE	s1ap		0x0	EN_DCSONeNBIdentification
+F	associatedTAI	s1ap.associatedTAI_element	FT_NONE	s1ap		0x0	TAI
+F	broadcast5GSTAI	s1ap.broadcast5GSTAI_element	FT_NONE	s1ap		0x0	FiveGSTAI
+F	sourceengNB	s1ap.sourceengNB_element	FT_NONE	s1ap		0x0	EN_DCSONengNBIdentification
+F	globaleNBID	s1ap.globaleNBID_element	FT_NONE	s1ap		0x0	Global_ENB_ID
+F	selectedTAI	s1ap.selectedTAI_element	FT_NONE	s1ap		0x0	TAI
+F	globalengNBID	s1ap.globalengNBID_element	FT_NONE	s1ap		0x0	Global_en_gNB_ID
+F	dL-Forwarding	s1ap.dL_Forwarding	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	cause	s1ap.cause	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	qCI	s1ap.qCI	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	allocationRetentionPriority	s1ap.allocationRetentionPriority_element	FT_NONE	s1ap		0x0	AllocationAndRetentionPriority
+F	gbrQosInformation	s1ap.gbrQosInformation_element	FT_NONE	s1ap		0x0	GBR_QosInformation
+F	securityResult	s1ap.securityResult_element	FT_NONE	s1ap		0x0	
+F	startTimestamp	s1ap.startTimestamp	FT_BYTES	s1ap		0x0	
+F	endTimestamp	s1ap.endTimestamp	FT_BYTES	s1ap		0x0	
+F	usageCountUL	s1ap.usageCountUL	FT_UINT64	s1ap	BASE_DEC	0x0	INTEGER_0_18446744073709551615
+F	usageCountDL	s1ap.usageCountDL	FT_UINT64	s1ap	BASE_DEC	0x0	INTEGER_0_18446744073709551615
+F	cell-ID	s1ap.CellIdentity	FT_UINT32	s1ap	BASE_HEX	0xfffffff0	CellIdentity
+F	l1Threshold	s1ap.l1Threshold	FT_UINT32	s1ap	BASE_DEC	0x0	MeasurementThresholdL1LoggedMDT
+F	hysteresis	s1ap.hysteresis	FT_UINT32	s1ap	BASE_CUSTOM	0x0	
+F	timeToTrigger	s1ap.timeToTrigger	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	outOfCoverage	s1ap.outOfCoverage	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	eventL1LoggedMDTConfig	s1ap.eventL1LoggedMDTConfig_element	FT_NONE	s1ap		0x0	
+F	choice-Extensions	s1ap.choice_Extensions_element	FT_NONE	s1ap		0x0	ProtocolIE_SingleContainer
+F	expectedActivity	s1ap.expectedActivity_element	FT_NONE	s1ap		0x0	ExpectedUEActivityBehaviour
+F	expectedHOInterval	s1ap.expectedHOInterval	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	expectedActivityPeriod	s1ap.expectedActivityPeriod	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	expectedIdlePeriod	s1ap.expectedIdlePeriod	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	sourceofUEActivityBehaviourInformation	s1ap.sourceofUEActivityBehaviourInformation	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	fiveGSTAC	s1ap.fiveGSTAC	FT_UINT24	s1ap	BASE_DEC_HEX	0x0	
+F	ForbiddenTAs-Item	s1ap.ForbiddenTAs_Item_element	FT_NONE	s1ap		0x0	
+F	forbiddenTACs	s1ap.forbiddenTACs	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	TAC	s1ap.TAC	FT_UINT16	s1ap	BASE_DEC_HEX	0x0	
+F	ForbiddenLAs-Item	s1ap.ForbiddenLAs_Item_element	FT_NONE	s1ap		0x0	
+F	forbiddenLACs	s1ap.forbiddenLACs	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	LAC	s1ap.LAC	FT_UINT16	s1ap	BASE_DEC_HEX	0x0	
+F	e-RAB-MaximumBitrateDL	s1ap.e_RAB_MaximumBitrateDL	FT_UINT64	s1ap	BASE_DEC	0x0	BitRate
+F	e-RAB-MaximumBitrateUL	s1ap.e_RAB_MaximumBitrateUL	FT_UINT64	s1ap	BASE_DEC	0x0	BitRate
+F	e-RAB-GuaranteedBitrateDL	s1ap.e_RAB_GuaranteedBitrateDL	FT_UINT64	s1ap	BASE_DEC	0x0	BitRate
+F	e-RAB-GuaranteedBitrateUL	s1ap.e_RAB_GuaranteedBitrateUL	FT_UINT64	s1ap	BASE_DEC	0x0	BitRate
+F	mME-Group-ID	s1ap.mME_Group_ID	FT_UINT16	s1ap	BASE_DEC_HEX	0x0	
+F	mME-Code	s1ap.mME_Code	FT_UINT8	s1ap	BASE_DEC_HEX	0x0	
+F	servingPLMN	s1ap.servingPLMN	FT_BYTES	s1ap		0x0	PLMNidentity
+F	equivalentPLMNs	s1ap.equivalentPLMNs	FT_UINT32	s1ap	BASE_DEC	0x0	EPLMNs
+F	forbiddenTAs	s1ap.forbiddenTAs	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	forbiddenLAs	s1ap.forbiddenLAs	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	forbiddenInterRATs	s1ap.forbiddenInterRATs	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	measurementsToActivate	s1ap.measurementsToActivate	FT_BYTES	s1ap		0x0	
+F	m1reportingTrigger	s1ap.m1reportingTrigger	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	m1thresholdeventA2	s1ap.m1thresholdeventA2_element	FT_NONE	s1ap		0x0	
+F	m1periodicReporting	s1ap.m1periodicReporting_element	FT_NONE	s1ap		0x0	
+F	recommendENBsForPaging	s1ap.recommendENBsForPaging_element	FT_NONE	s1ap		0x0	RecommendedENBsForPaging
+F	rSRP	s1ap.rSRP	FT_UINT32	s1ap	BASE_CUSTOM	0x0	INTEGER_0_127
+F	rSRQ	s1ap.rSRQ	FT_UINT32	s1ap	BASE_CUSTOM	0x0	INTEGER_0_127
+F	sINR	s1ap.sINR	FT_UINT32	s1ap	BASE_CUSTOM	0x0	INTEGER_0_127
+F	interSystemMeasurementParameters	s1ap.interSystemMeasurementParameters_element	FT_NONE	s1ap		0x0	
+F	measurementDuration	s1ap.measurementDuration	FT_UINT32	s1ap	BASE_DEC	0x0	INTEGER_1_100
+F	interSystemMeasurementList	s1ap.interSystemMeasurementList	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	InterSystemMeasurementItem	s1ap.InterSystemMeasurementItem_element	FT_NONE	s1ap		0x0	
+F	freqBandIndicatorNR	s1ap.freqBandIndicatorNR	FT_UINT32	s1ap	BASE_DEC	0x0	INTEGER_1_1024
+F	sSBfrequencies	s1ap.sSBfrequencies	FT_UINT32	s1ap	BASE_DEC	0x0	INTEGER_0_maxNARFCN
+F	subcarrierSpacingSSB	s1ap.subcarrierSpacingSSB	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	maxRSIndexCellQual	s1ap.maxRSIndexCellQual	FT_UINT32	s1ap	BASE_DEC	0x0	INTEGER_1_maxRS_IndexCellQual
+F	sMTC	s1ap.sMTC	FT_BYTES	s1ap		0x0	
+F	threshRS-Index-r15	s1ap.threshRS_Index_r15	FT_BYTES	s1ap		0x0	
+F	sSBToMeasure	s1ap.sSBToMeasure	FT_BYTES	s1ap		0x0	
+F	sSRSSIMeasurement	s1ap.sSRSSIMeasurement	FT_BYTES	s1ap		0x0	
+F	quantityConfigNR-R15	s1ap.quantityConfigNR_R15	FT_BYTES	s1ap		0x0	
+F	excludedCellsToAddModList	s1ap.excludedCellsToAddModList	FT_BYTES	s1ap		0x0	
+F	e-UTRAN-Cell	s1ap.e_UTRAN_Cell_element	FT_NONE	s1ap		0x0	LastVisitedEUTRANCellInformation
+F	uTRAN-Cell	s1ap.uTRAN_Cell	FT_BYTES	s1ap		0x0	LastVisitedUTRANCellInformation
+F	gERAN-Cell	s1ap.gERAN_Cell	FT_UINT32	s1ap	BASE_DEC	0x0	LastVisitedGERANCellInformation
+F	nG-RAN-Cell	s1ap.nG_RAN_Cell	FT_BYTES	s1ap		0x0	LastVisitedNGRANCellInformation
+F	cellType	s1ap.cellType_element	FT_NONE	s1ap		0x0	
+F	time-UE-StayedInCell	s1ap.time_UE_StayedInCell	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	LastVisitedPSCellInformation	s1ap.LastVisitedPSCellInformation_element	FT_NONE	s1ap		0x0	
+F	pSCellID	s1ap.pSCellID_element	FT_NONE	s1ap		0x0	PSCellInformation
+F	timeStay	s1ap.timeStay	FT_UINT32	s1ap	BASE_DEC	0x0	INTEGER_0_40950
+F	undefined	s1ap.undefined_element	FT_NONE	s1ap		0x0	
+F	pattern-period	s1ap.pattern_period	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	pattern-offset	s1ap.pattern_offset	FT_UINT32	s1ap	BASE_DEC	0x0	INTEGER_0_10239_
+F	loggingInterval	s1ap.loggingInterval	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	loggingDuration	s1ap.loggingDuration	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	mBSFN-ResultToLog	s1ap.mBSFN_ResultToLog	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	periodical	s1ap.periodical_element	FT_NONE	s1ap		0x0	
+F	eventTrigger	s1ap.eventTrigger	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	tACList-In-LTE-NTN	s1ap.tACList_In_LTE_NTN	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	uE-Location-Derived-TAC	s1ap.uE_Location_Derived_TAC	FT_UINT16	s1ap	BASE_DEC_HEX	0x0	TAC
+F	m3period	s1ap.m3period	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	m4period	s1ap.m4period	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	m4-links-to-log	s1ap.m4_links_to_log	FT_UINT32	s1ap	BASE_DEC	0x0	Links_to_log
+F	m5period	s1ap.m5period	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	m5-links-to-log	s1ap.m5_links_to_log	FT_UINT32	s1ap	BASE_DEC	0x0	Links_to_log
+F	m6report-Interval	s1ap.m6report_Interval	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	m6delay-threshold	s1ap.m6delay_threshold	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	m6-links-to-log	s1ap.m6_links_to_log	FT_UINT32	s1ap	BASE_DEC	0x0	Links_to_log
+F	m7period	s1ap.m7period	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	m7-links-to-log	s1ap.m7_links_to_log	FT_UINT32	s1ap	BASE_DEC	0x0	Links_to_log
+F	mdt-Activation	s1ap.mdt_Activation	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	areaScopeOfMDT	s1ap.areaScopeOfMDT	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	mDTMode	s1ap.mDTMode	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	MBSFN-ResultToLogInfo	s1ap.MBSFN_ResultToLogInfo_element	FT_NONE	s1ap		0x0	
+F	mBSFN-AreaId	s1ap.mBSFN_AreaId	FT_UINT32	s1ap	BASE_DEC	0x0	INTEGER_0_255
+F	carrierFreq	s1ap.carrierFreq	FT_UINT32	s1ap	BASE_DEC	0x0	EARFCN
+F	immediateMDT	s1ap.immediateMDT_element	FT_NONE	s1ap		0x0	
+F	loggedMDT	s1ap.loggedMDT_element	FT_NONE	s1ap		0x0	
+F	mDTMode-Extension	s1ap.mDTMode_Extension_element	FT_NONE	s1ap		0x0	
+F	threshold-RSRP	s1ap.threshold_RSRP	FT_UINT32	s1ap	BASE_CUSTOM	0x0	
+F	threshold-RSRQ	s1ap.threshold_RSRQ	FT_UINT32	s1ap	BASE_CUSTOM	0x0	
+F	global-ENB-ID	s1ap.global_ENB_ID_element	FT_NONE	s1ap		0x0	
+F	tAI	s1ap.tAI_element	FT_NONE	s1ap		0x0	
+F	muting-pattern-period	s1ap.muting_pattern_period	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	muting-pattern-offset	s1ap.muting_pattern_offset	FT_UINT32	s1ap	BASE_DEC	0x0	INTEGER_0_10239_
+F	nB-IoT-paging-eDRX-Cycle	s1ap.nB_IoT_paging_eDRX_Cycle	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	nB-IoT-pagingTimeWindow	s1ap.nB_IoT_pagingTimeWindow	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	pLMNIdentity	s1ap.pLMNIdentity	FT_BYTES	s1ap		0x0	
+F	nRCellIdentity	s1ap.nRCellIdentity	FT_BYTES	s1ap		0x0	
+F	nRencryptionAlgorithms	s1ap.nRencryptionAlgorithms	FT_BYTES	s1ap		0x0	
+F	nRintegrityProtectionAlgorithms	s1ap.nRintegrityProtectionAlgorithms	FT_BYTES	s1ap		0x0	
+F	vehicleUE	s1ap.vehicleUE	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	pedestrianUE	s1ap.pedestrianUE	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	uEaggregateMaximumBitRate	s1ap.uEaggregateMaximumBitRate	FT_UINT64	s1ap	BASE_DEC	0x0	BitRate
+F	overloadAction	s1ap.overloadAction	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	pagingAttemptCount	s1ap.pagingAttemptCount	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	intendedNumberOfPagingAttempts	s1ap.intendedNumberOfPagingAttempts	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	nextPagingAreaScope	s1ap.nextPagingAreaScope	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	paging-eDRX-Cycle	s1ap.paging_eDRX_Cycle	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	pagingTimeWindow	s1ap.pagingTimeWindow	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	pc5QoSFlowList	s1ap.pc5QoSFlowList	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	pc5LinkAggregatedBitRates	s1ap.pc5LinkAggregatedBitRates	FT_UINT64	s1ap	BASE_DEC	0x0	BitRate
+F	PC5QoSFlowItem	s1ap.PC5QoSFlowItem_element	FT_NONE	s1ap		0x0	
+F	pQI	s1ap.pQI	FT_UINT32	s1ap	BASE_DEC	0x0	FiveQI
+F	pc5FlowBitRates	s1ap.pc5FlowBitRates_element	FT_NONE	s1ap		0x0	
+F	range	s1ap.range	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	guaranteedFlowBitRate	s1ap.guaranteedFlowBitRate	FT_UINT64	s1ap	BASE_DEC	0x0	BitRate
+F	maximumFlowBitRate	s1ap.maximumFlowBitRate	FT_UINT64	s1ap	BASE_DEC	0x0	BitRate
+F	reportInterval	s1ap.reportInterval	FT_UINT32	s1ap	BASE_DEC	0x0	ReportIntervalMDT
+F	reportAmount	s1ap.reportAmount	FT_UINT32	s1ap	BASE_DEC	0x0	ReportAmountMDT
+F	plmnListforQMC	s1ap.plmnListforQMC	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	proSeDirectDiscovery	s1ap.proSeDirectDiscovery	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	proSeDirectCommunication	s1ap.proSeDirectCommunication	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	nCGI	s1ap.nCGI_element	FT_NONE	s1ap		0x0	NR_CGI
+F	recommendedCellList	s1ap.recommendedCellList	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	eUTRAN-CGI	s1ap.eUTRAN_CGI_element	FT_NONE	s1ap		0x0	
+F	timeStayedInCell	s1ap.timeStayedInCell	FT_UINT32	s1ap	BASE_DEC	0x0	INTEGER_0_4095
+F	recommendedENBList	s1ap.recommendedENBList	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	mMEPagingTarget	s1ap.mMEPagingTarget	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	RAT-RestrictionsItem	s1ap.RAT_RestrictionsItem_element	FT_NONE	s1ap		0x0	
+F	rAT-RestrictionInformation	s1ap.rAT_RestrictionInformation	FT_BYTES	s1ap		0x0	T_rAT_RestrictionInformation
+F	eventType	s1ap.eventType	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	reportArea	s1ap.reportArea	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	rIMInformation	s1ap.rIMInformation	FT_BYTES	s1ap		0x0	
+F	rIMRoutingAddress	s1ap.rIMRoutingAddress	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	gERAN-Cell-ID	s1ap.gERAN_Cell_ID_element	FT_NONE	s1ap		0x0	
+F	targetRNC-ID	s1ap.targetRNC_ID_element	FT_NONE	s1ap		0x0	
+F	eHRPD-Sector-ID	s1ap.eHRPD_Sector_ID	FT_BYTES	s1ap		0x0	OCTET_STRING_SIZE_16
+F	uE-RLF-Report-Container	s1ap.uE_RLF_Report_Container	FT_BYTES	s1ap		0x0	
+F	uE-RLF-Report-Container-for-extended-bands	s1ap.uE_RLF_Report_Container_for_extended_bands	FT_BYTES	s1ap		0x0	
+F	nextHopChainingCount	s1ap.nextHopChainingCount	FT_UINT32	s1ap	BASE_DEC	0x0	INTEGER_0_7
+F	nextHopParameter	s1ap.nextHopParameter	FT_BYTES	s1ap		0x0	SecurityKey
+F	secondaryRATType	s1ap.secondaryRATType	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	e-RABUsageReportList	s1ap.e_RABUsageReportList	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	integrityProtectionIndication	s1ap.integrityProtectionIndication	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	integrityProtectionResult	s1ap.integrityProtectionResult	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	sensorNameConfig	s1ap.sensorNameConfig	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	SensorMeasConfigNameItem	s1ap.SensorMeasConfigNameItem_element	FT_NONE	s1ap		0x0	
+F	sensorMeasConfig	s1ap.sensorMeasConfig	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	sensorMeasConfigNameList	s1ap.sensorMeasConfigNameList	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	uncompensatedBarometricConfig	s1ap.uncompensatedBarometricConfig	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	sONInformationRequest	s1ap.sONInformationRequest	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	sONInformationReply	s1ap.sONInformationReply_element	FT_NONE	s1ap		0x0	
+F	sONInformation-Extension	s1ap.sONInformation_Extension_element	FT_NONE	s1ap		0x0	
+F	x2TNLConfigurationInfo	s1ap.x2TNLConfigurationInfo_element	FT_NONE	s1ap		0x0	
+F	rLFReportInformation	s1ap.rLFReportInformation_element	FT_NONE	s1ap		0x0	
+F	targeteNB-ID	s1ap.targeteNB_ID_element	FT_NONE	s1ap		0x0	
+F	sourceeNB-ID	s1ap.sourceeNB_ID_element	FT_NONE	s1ap		0x0	
+F	sourceStratumLevel	s1ap.sourceStratumLevel	FT_UINT32	s1ap	BASE_DEC	0x0	StratumLevel
+F	listeningSubframePattern	s1ap.listeningSubframePattern_element	FT_NONE	s1ap		0x0	
+F	aggressoreCGI-List	s1ap.aggressoreCGI_List	FT_UINT32	s1ap	BASE_DEC	0x0	ECGI_List
+F	selected-TAI	s1ap.selected_TAI_element	FT_NONE	s1ap		0x0	TAI
+F	sourceNgRanNode-ID	s1ap.sourceNgRanNode_ID_element	FT_NONE	s1ap		0x0	
+F	sourceNodeID-Extension	s1ap.sourceNodeID_Extension_element	FT_NONE	s1ap		0x0	
+F	rRC-Container	s1ap.rRC_Container	FT_BYTES	s1ap		0x0	
+F	e-RABInformationList	s1ap.e_RABInformationList	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	targetCell-ID	s1ap.targetCell_ID_element	FT_NONE	s1ap		0x0	EUTRAN_CGI
+F	subscriberProfileIDforRFP	s1ap.subscriberProfileIDforRFP	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	uE-HistoryInformation	s1ap.uE_HistoryInformation	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	global-RAN-NODE-ID	s1ap.global_RAN_NODE_ID	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	ServedGUMMEIsItem	s1ap.ServedGUMMEIsItem_element	FT_NONE	s1ap		0x0	
+F	servedPLMNs	s1ap.servedPLMNs	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	servedGroupIDs	s1ap.servedGroupIDs	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	servedMMECs	s1ap.servedMMECs	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	MME-Code	s1ap.MME_Code	FT_UINT8	s1ap	BASE_DEC_HEX	0x0	
+F	periodicCommunicationIndicator	s1ap.periodicCommunicationIndicator	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	periodicTime	s1ap.periodicTime	FT_UINT32	s1ap	BASE_DEC	0x0	INTEGER_1_3600_
+F	scheduledCommunicationTime	s1ap.scheduledCommunicationTime_element	FT_NONE	s1ap		0x0	
+F	stationaryIndication	s1ap.stationaryIndication	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	trafficProfile	s1ap.trafficProfile	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	batteryIndication	s1ap.batteryIndication	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	dayofWeek	s1ap.dayofWeek	FT_BYTES	s1ap		0x0	BIT_STRING_SIZE_7
+F	timeofDayStart	s1ap.timeofDayStart	FT_UINT32	s1ap	BASE_DEC	0x0	INTEGER_0_86399_
+F	timeofDayEnd	s1ap.timeofDayEnd	FT_UINT32	s1ap	BASE_DEC	0x0	INTEGER_0_86399_
+F	SupportedTAs-Item	s1ap.SupportedTAs_Item_element	FT_NONE	s1ap		0x0	
+F	tAC	s1ap.tAC	FT_UINT16	s1ap	BASE_DEC_HEX	0x0	
+F	broadcastPLMNs	s1ap.broadcastPLMNs	FT_UINT32	s1ap	BASE_DEC	0x0	BPLMNs
+F	stratumLevel	s1ap.stratumLevel	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	synchronisationStatus	s1ap.synchronisationStatus	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	mMEC	s1ap.mMEC	FT_UINT8	s1ap	BASE_DEC_HEX	0x0	MME_Code
+F	tAIListforMDT	s1ap.tAIListforMDT	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	TAI-Broadcast-Item	s1ap.TAI_Broadcast_Item_element	FT_NONE	s1ap		0x0	
+F	completedCellinTAI	s1ap.completedCellinTAI	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	TAI-Cancelled-Item	s1ap.TAI_Cancelled_Item_element	FT_NONE	s1ap		0x0	
+F	cancelledCellinTAI	s1ap.cancelledCellinTAI	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	tAListforMDT	s1ap.tAListforMDT	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	tAListforQMC	s1ap.tAListforQMC	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	tAIListforQMC	s1ap.tAIListforQMC	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	CompletedCellinTAI-Item	s1ap.CompletedCellinTAI_Item_element	FT_NONE	s1ap		0x0	
+F	cGI	s1ap.cGI_element	FT_NONE	s1ap		0x0	
+F	targetgNgRanNode-ID	s1ap.targetgNgRanNode_ID_element	FT_NONE	s1ap		0x0	TargetNgRanNode_ID
+F	rNC-ID	s1ap.rNC_ID	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	extendedRNC-ID	s1ap.extendedRNC_ID	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	gNB	s1ap.gNB_element	FT_NONE	s1ap		0x0	
+F	ng-eNB	s1ap.ng_eNB_element	FT_NONE	s1ap		0x0	
+F	global-gNB-ID	s1ap.global_gNB_ID_element	FT_NONE	s1ap		0x0	
+F	gNB-ID	s1ap.gNB_ID	FT_UINT32	s1ap	BASE_DEC	0x0	GNB_Identity
+F	global-ng-eNB-ID	s1ap.global_ng_eNB_ID_element	FT_NONE	s1ap		0x0	Global_ENB_ID
+F	measurementThreshold	s1ap.measurementThreshold	FT_UINT32	s1ap	BASE_DEC	0x0	MeasurementThresholdA2
+F	hOWindowStart	s1ap.hOWindowStart	FT_UINT32	s1ap	BASE_DEC	0x0	HandoverWindowStart
+F	hOWindowDuration	s1ap.hOWindowDuration	FT_UINT32	s1ap	BASE_CUSTOM	0x0	HandoverWindowDuration
+F	transportLayerAddress	s1ap.transportLayerAddress	FT_BYTES	s1ap		0x0	
+F	uL-GTP-TEID	s1ap.uL_GTP_TEID	FT_BYTES	s1ap		0x0	GTP_TEID
+F	e-UTRAN-Trace-ID	s1ap.e_UTRAN_Trace_ID	FT_BYTES	s1ap		0x0	
+F	interfacesToTrace	s1ap.interfacesToTrace	FT_BYTES	s1ap		0x0	
+F	traceDepth	s1ap.traceDepth	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	traceCollectionEntityIPAddress	s1ap.traceCollectionEntityIPAddress	FT_BYTES	s1ap		0x0	TransportLayerAddress
+F	uDP-Port-Number	s1ap.uDP_Port_Number	FT_UINT16	s1ap	BASE_DEC	0x0	Port_Number
+F	uEaggregateMaximumBitRateDL	s1ap.uEaggregateMaximumBitRateDL	FT_UINT64	s1ap	BASE_DEC	0x0	BitRate
+F	uEaggregateMaximumBitRateUL	s1ap.uEaggregateMaximumBitRateUL	FT_UINT64	s1ap	BASE_DEC	0x0	BitRate
+F	containerForAppLayerMeasConfig	s1ap.containerForAppLayerMeasConfig	FT_BYTES	s1ap		0x0	OCTET_STRING_SIZE_1_1000
+F	areaScopeOfQMC	s1ap.areaScopeOfQMC	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	uE-S1AP-ID-pair	s1ap.uE_S1AP_ID_pair_element	FT_NONE	s1ap		0x0	
+F	LastVisitedCell-Item	s1ap.LastVisitedCell_Item	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	s-TMSI	s1ap.s_TMSI_element	FT_NONE	s1ap		0x0	
+F	iMSI	s1ap.iMSI	FT_BYTES	s1ap		0x0	
+F	encryptionAlgorithms	s1ap.encryptionAlgorithms	FT_BYTES	s1ap		0x0	
+F	integrityProtectionAlgorithms	s1ap.integrityProtectionAlgorithms	FT_BYTES	s1ap		0x0	
+F	uESidelinkAggregateMaximumBitRate	s1ap.uESidelinkAggregateMaximumBitRate	FT_UINT64	s1ap	BASE_DEC	0x0	BitRate
+F	ul-NAS-MAC	s1ap.ul_NAS_MAC	FT_BYTES	s1ap		0x0	
+F	ul-NAS-Count	s1ap.ul_NAS_Count	FT_BYTES	s1ap		0x0	
+F	eutran-cgi	s1ap.eutran_cgi_element	FT_NONE	s1ap		0x0	
+F	tai	s1ap.tai_element	FT_NONE	s1ap		0x0	
+F	cellIDList	s1ap.cellIDList	FT_UINT32	s1ap	BASE_DEC	0x0	ECGIList
+F	trackingAreaListforWarning	s1ap.trackingAreaListforWarning	FT_UINT32	s1ap	BASE_DEC	0x0	TAIListforWarning
+F	emergencyAreaIDList	s1ap.emergencyAreaIDList	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	wlanMeasConfig	s1ap.wlanMeasConfig	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	wlanMeasConfigNameList	s1ap.wlanMeasConfigNameList	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	wlan-rssi	s1ap.wlan_rssi	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	wlan-rtt	s1ap.wlan_rtt	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	WLANName	s1ap.WLANName	FT_STRING	s1ap		0x0	
+F	pagingProbabilityInformation	s1ap.pagingProbabilityInformation	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	eNBX2TransportLayerAddresses	s1ap.eNBX2TransportLayerAddresses	FT_UINT32	s1ap	BASE_DEC	0x0	ENBX2TLAs
+F	ENBX2ExtTLA	s1ap.ENBX2ExtTLA_element	FT_NONE	s1ap		0x0	
+F	iPsecTLA	s1ap.iPsecTLA	FT_BYTES	s1ap		0x0	TransportLayerAddress
+F	gTPTLAa	s1ap.gTPTLAa	FT_UINT32	s1ap	BASE_DEC	0x0	ENBX2GTPTLAs
+F	protocolIEs	s1ap.protocolIEs	FT_UINT32	s1ap	BASE_DEC	0x0	ProtocolIE_Container
+F	dL-transportLayerAddress	s1ap.dL_transportLayerAddress	FT_BYTES	s1ap		0x0	TransportLayerAddress
+F	dL-gTP-TEID	s1ap.dL_gTP_TEID	FT_BYTES	s1ap		0x0	GTP_TEID
+F	uL-TransportLayerAddress	s1ap.uL_TransportLayerAddress	FT_BYTES	s1ap		0x0	TransportLayerAddress
+F	gTP-TEID	s1ap.gTP_TEID	FT_BYTES	s1ap		0x0	
+F	e-RABlevelQosParameters	s1ap.e_RABlevelQosParameters_element	FT_NONE	s1ap		0x0	
+F	securityIndication	s1ap.securityIndication_element	FT_NONE	s1ap		0x0	
+F	e-RABlevelQoSParameters	s1ap.e_RABlevelQoSParameters_element	FT_NONE	s1ap		0x0	
+F	nAS-PDU	s1ap.nAS_PDU	FT_BYTES	s1ap		0x0	
+F	e-RABLevelQoSParameters	s1ap.e_RABLevelQoSParameters_element	FT_NONE	s1ap		0x0	
+F	s1-Interface	s1ap.s1_Interface	FT_UINT32	s1ap	BASE_DEC	0x0	ResetAll
+F	partOfS1-Interface	s1ap.partOfS1_Interface	FT_UINT32	s1ap	BASE_DEC	0x0	UE_associatedLogicalS1_ConnectionListRes
+F	rIMTransfer	s1ap.rIMTransfer_element	FT_NONE	s1ap		0x0	
+F	privateIEs	s1ap.privateIEs	FT_UINT32	s1ap	BASE_DEC	0x0	PrivateIE_Container
+F	dL-GTP-TEID	s1ap.dL_GTP_TEID	FT_BYTES	s1ap		0x0	GTP_TEID
+F	cSGMembershipStatus	s1ap.cSGMembershipStatus	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	cellAccessMode	s1ap.cellAccessMode	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	initiatingMessage	s1ap.initiatingMessage_element	FT_NONE	s1ap		0x0	
+F	successfulOutcome	s1ap.successfulOutcome_element	FT_NONE	s1ap		0x0	
+F	unsuccessfulOutcome	s1ap.unsuccessfulOutcome_element	FT_NONE	s1ap		0x0	
+F	cellLoadReporting	s1ap.cellLoadReporting_element	FT_NONE	s1ap		0x0	
+F	multiCellLoadReporting	s1ap.multiCellLoadReporting_element	FT_NONE	s1ap		0x0	MultiCellLoadReportingRequest
+F	eventTriggeredCellLoadReporting	s1ap.eventTriggeredCellLoadReporting_element	FT_NONE	s1ap		0x0	EventTriggeredCellLoadReportingRequest
+F	hOReporting	s1ap.hOReporting_element	FT_NONE	s1ap		0x0	HOReport
+F	eutranCellActivation	s1ap.eutranCellActivation_element	FT_NONE	s1ap		0x0	CellActivationRequest
+F	energySavingsIndication	s1ap.energySavingsIndication_element	FT_NONE	s1ap		0x0	CellStateIndication
+F	failureEventReporting	s1ap.failureEventReporting	FT_UINT32	s1ap	BASE_DEC	0x0	FailureEventReport
+F	cellLoadReporting	s1ap.cellLoadReporting	FT_UINT32	s1ap	BASE_DEC	0x0	CellLoadReportingResponse
+F	multiCellLoadReporting	s1ap.multiCellLoadReporting	FT_UINT32	s1ap	BASE_DEC	0x0	MultiCellLoadReportingResponse
+F	failureEventReporting	s1ap.failureEventReporting_element	FT_NONE	s1ap		0x0	
+F	eventTriggeredCellLoadReporting	s1ap.eventTriggeredCellLoadReporting	FT_UINT32	s1ap	BASE_DEC	0x0	CellLoadReportingCause
+F	hOReporting	s1ap.hOReporting	FT_UINT32	s1ap	BASE_DEC	0x0	HOReportingCause
+F	eutranCellActivation	s1ap.eutranCellActivation	FT_UINT32	s1ap	BASE_DEC	0x0	CellActivationCause
+F	energySavingsIndication	s1ap.energySavingsIndication	FT_UINT32	s1ap	BASE_DEC	0x0	CellStateIndicationCause
+F	eUTRAN	s1ap.eUTRAN_element	FT_NONE	s1ap		0x0	EUTRANcellLoadReportingResponse
+F	uTRAN	s1ap.uTRAN	FT_BYTES	s1ap		0x0	OCTET_STRING
+F	gERAN	s1ap.gERAN	FT_BYTES	s1ap		0x0	OCTET_STRING
+F	eHRPD	s1ap.eHRPD_element	FT_NONE	s1ap		0x0	EHRPDSectorLoadReportingResponse
+F	compositeAvailableCapacityGroup	s1ap.compositeAvailableCapacityGroup	FT_BYTES	s1ap		0x0	
+F	cell-ID	s1ap.cell_ID	FT_BYTES	s1ap		0x0	OCTET_STRING
+F	eUTRANcellLoadReportingResponse	s1ap.eUTRANcellLoadReportingResponse_element	FT_NONE	s1ap		0x0	
+F	eUTRAN	s1ap.eUTRAN	FT_BYTES	s1ap		0x0	OCTET_STRING
+F	eHRPD	s1ap.eHRPD	FT_BYTES	s1ap		0x0	EHRPD_Sector_ID
+F	IRAT-Cell-ID	s1ap.IRAT_Cell_ID	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	requestedCellList	s1ap.requestedCellList	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	ReportingCellList-Item	s1ap.ReportingCellList_Item_element	FT_NONE	s1ap		0x0	
+F	MultiCellLoadReportingResponse-Item	s1ap.MultiCellLoadReportingResponse_Item	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	eUTRANResponse	s1ap.eUTRANResponse_element	FT_NONE	s1ap		0x0	
+F	uTRANResponse	s1ap.uTRANResponse	FT_BYTES	s1ap		0x0	OCTET_STRING
+F	gERANResponse	s1ap.gERANResponse	FT_BYTES	s1ap		0x0	OCTET_STRING
+F	numberOfMeasurementReportingLevels	s1ap.numberOfMeasurementReportingLevels	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	cellLoadReportingResponse	s1ap.cellLoadReportingResponse	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	overloadFlag	s1ap.overloadFlag	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	hoType	s1ap.hoType	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	hoReportType	s1ap.hoReportType	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	hosourceID	s1ap.hosourceID	FT_UINT32	s1ap	BASE_DEC	0x0	IRAT_Cell_ID
+F	hoTargetID	s1ap.hoTargetID	FT_UINT32	s1ap	BASE_DEC	0x0	IRAT_Cell_ID
+F	candidateCellList	s1ap.candidateCellList	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	candidatePCIList	s1ap.candidatePCIList	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	CandidatePCI	s1ap.CandidatePCI_element	FT_NONE	s1ap		0x0	
+F	pCI	s1ap.pCI	FT_UINT32	s1ap	BASE_DEC	0x0	INTEGER_0_503
+F	eARFCN	s1ap.eARFCN	FT_BYTES	s1ap		0x0	OCTET_STRING
+F	cellsToActivateList	s1ap.cellsToActivateList	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	minimumActivationTime	s1ap.minimumActivationTime	FT_UINT32	s1ap	BASE_DEC	0x0	INTEGER_1_60
+F	CellsToActivateList-Item	s1ap.CellsToActivateList_Item_element	FT_NONE	s1ap		0x0	
+F	activatedCellsList	s1ap.activatedCellsList	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	ActivatedCellsList-Item	s1ap.ActivatedCellsList_Item_element	FT_NONE	s1ap		0x0	
+F	notificationCellList	s1ap.notificationCellList	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	NotificationCellList-Item	s1ap.NotificationCellList_Item_element	FT_NONE	s1ap		0x0	
+F	notifyFlag	s1ap.notifyFlag	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	tooEarlyInterRATHOReportFromEUTRAN	s1ap.tooEarlyInterRATHOReportFromEUTRAN_element	FT_NONE	s1ap		0x0	TooEarlyInterRATHOReportReportFromEUTRAN
+F	uERLFReportContainer	s1ap.uERLFReportContainer	FT_BYTES	s1ap		0x0	
+F	mobilityInformation	s1ap.mobilityInformation	FT_BYTES	s1ap		0x0	
+F	dL-EHRPD-CompositeAvailableCapacity	s1ap.dL_EHRPD_CompositeAvailableCapacity_element	FT_NONE	s1ap		0x0	EHRPDCompositeAvailableCapacity
+F	uL-EHRPD-CompositeAvailableCapacity	s1ap.uL_EHRPD_CompositeAvailableCapacity_element	FT_NONE	s1ap		0x0	EHRPDCompositeAvailableCapacity
+F	eHRPDSectorCapacityClassValue	s1ap.eHRPDSectorCapacityClassValue	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	eHRPDCapacityValue	s1ap.eHRPDCapacityValue	FT_UINT32	s1ap	BASE_DEC	0x0	
+F	eHRPDSectorLoadReportingResponse	s1ap.eHRPDSectorLoadReportingResponse_element	FT_NONE	s1ap		0x0	
+F	Number of pages should be <=15	s1ap.number_pages_le15	FT_NONE	s1ap		0x0	
+F	mME-UE-S1AP-ID	x2ap.mME_UE_S1AP_ID	FT_UINT32	x2ap	BASE_DEC	0x0	UE_S1AP_ID
+F	S1AP-Cause	diameter.S1AP-Cause	FT_UINT32	diameter	BASE_DEC	0x0	vendor=10415 code=4302
