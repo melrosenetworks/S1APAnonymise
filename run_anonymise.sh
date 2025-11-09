@@ -15,14 +15,36 @@ usage() {
 
 INPUT=""
 OUTPUT=""
-while getopts ":i:o:" opt; do
-	case "$opt" in
-		i) INPUT="$OPTARG" ;;
-		o) OUTPUT="$OPTARG" ;;
-		*) usage ;;
+PASSTHROUGH=()
+# Parse args manually to allow passthrough of unknown long options to Python
+while [ "$#" -gt 0 ]; do
+	case "$1" in
+		-i|--input)
+			[ "$#" -ge 2 ] || usage
+			INPUT="$2"
+			shift 2
+			;;
+		-o|--output)
+			[ "$#" -ge 2 ] || usage
+			OUTPUT="$2"
+			shift 2
+			;;
+		--)
+			shift
+			while [ "$#" -gt 0 ]; do PASSTHROUGH+=("$1"); shift; done
+			break
+			;;
+		-*)
+			PASSTHROUGH+=("$1")
+			shift
+			;;
+		*)
+			# Ignore unexpected positional args; forward them
+			PASSTHROUGH+=("$1")
+			shift
+			;;
 	esac
 done
-shift $((OPTIND-1))
 [ -z "${INPUT}" ] && usage
 [ -z "${OUTPUT}" ] && usage
 
@@ -52,14 +74,19 @@ mkdir -p "$(dirname "${OUTPUT}")" || true
 MAP="${OUTPUT%.*}.imsi_map.txt"
 
 echo "==> Running anonymiser"
-# Build arguments (POSIX-safe; avoid bash arrays)
+# Build arguments
 INCLUDE_ARGS="--include 9 11 12 13 18 21 23"
 STRIP_NAS=""
 # To enable NAS stripping, uncomment the next line:
 # STRIP_NAS="--strip-nas"
 # To include a wider set of procedures, you can set INCLUDE_ARGS, e.g.:
 # INCLUDE_ARGS="--include 0 1 2 3 4 5 6 9 11 12 13 18 21 23"
-"${PY}" anonymise_s1ap.py ${INCLUDE_ARGS} -i "${INPUT}" -o "${OUTPUT}" -m "${MAP}" ${STRIP_NAS}
+if [ "${#PASSTHROUGH[@]:-0}" -gt 0 ]; then
+	# shellcheck disable=SC2068
+	"${PY}" anonymise_s1ap.py ${INCLUDE_ARGS} -i "${INPUT}" -o "${OUTPUT}" -m "${MAP}" ${STRIP_NAS} ${PASSTHROUGH[@]}
+else
+	"${PY}" anonymise_s1ap.py ${INCLUDE_ARGS} -i "${INPUT}" -o "${OUTPUT}" -m "${MAP}" ${STRIP_NAS}
+fi
 
 echo "==> Verifying IMSIs"
 before_count=$(tshark -r "${INPUT}" -Y "s1ap && e212.imsi" -T fields -e e212.imsi | wc -l | tr -d ' ')
@@ -85,6 +112,44 @@ echo "  Input:"
 imsi_field_counts "${INPUT}"
 echo "  Output:"
 imsi_field_counts "${OUTPUT}"
+
+# IMSI counts by MCC/MNC (Input vs Output)
+echo "IMSI counts by MCC-MNC:"
+# Build and print a table of counts grouped by MCC-MNC for input and output.
+# Prefer tshark e212.mcc/e212.mnc fields; fall back to deriving from e212.imsi (MCC=first 3, MNC=next 2).
+mcc_mnc_table() {
+	local IN_PCAP="$1"
+	local OUT_PCAP="$2"
+	local tmp_in_pairs tmp_out_pairs tmp_in_counts tmp_out_counts
+	tmp_in_pairs="$(mktemp)"; tmp_out_pairs="$(mktemp)"
+	tmp_in_counts="$(mktemp)"; tmp_out_counts="$(mktemp)"
+	# Extract MCC-MNC pairs for each occurrence
+	_gen_pairs() {
+		local PCAP="$1"
+		local OUTFILE="$2"
+		# Try using dedicated fields (silence errors if fields not available)
+		if tshark -r "${PCAP}" -Y "s1ap && e212.imsi" -T fields -e e212.mcc -e e212.mnc 2>/dev/null \
+			| awk -F'\t' 'NF>=2 && length($1)>0 && length($2)>0{printf("%s-%s\n",$1,$2)}' > "${OUTFILE}" && [ -s "${OUTFILE}" ]; then
+			:
+		else
+			# Fallback: derive MCC (first 3) and MNC (next 2) from IMSI
+			tshark -r "${PCAP}" -Y "s1ap && e212.imsi" -T fields -e e212.imsi 2>/dev/null \
+				| awk 'length($0)>=5{mcc=substr($0,1,3); mnc=substr($0,4,2); printf("%s-%s\n",mcc,mnc)}' > "${OUTFILE}"
+		fi
+	}
+	_gen_pairs "${IN_PCAP}" "${tmp_in_pairs}"
+	_gen_pairs "${OUT_PCAP}" "${tmp_out_pairs}"
+	# Count occurrences per MCC-MNC key
+	awk '{c[$1]++} END{for(k in c) print k, c[k]}' "${tmp_in_pairs}" | sort -k1,1 > "${tmp_in_counts}"
+	awk '{c[$1]++} END{for(k in c) print k, c[k]}' "${tmp_out_pairs}" | sort -k1,1 > "${tmp_out_counts}"
+	# Print merged table sorted by Input desc, then Output desc, then key
+	printf "%-7s\t%10s\t%10s\n" "MCC-MNC" "Input" "Output"
+	join -a1 -a2 -e 0 -o '0 1.2 2.2' "${tmp_in_counts}" "${tmp_out_counts}" \
+		| awk '{printf "%-7s\t%10d\t%10d\n",$1,$2+0,$3+0}' \
+		| sort -k2,2nr -k3,3nr -k1,1
+	rm -f "${tmp_in_pairs}" "${tmp_out_pairs}" "${tmp_in_counts}" "${tmp_out_counts}"
+}
+mcc_mnc_table "${INPUT}" "${OUTPUT}"
 
 if [ -n "${STRIP_NAS}" ]; then
 	echo "==> Verifying NAS-PDU zeroing (best-effort)"

@@ -12,7 +12,7 @@ import shutil
 import sys
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
-from typing import Dict, Optional, Tuple
+from typing import Dict, Optional, Tuple, Set
 
 
 def normalize_proc_code(value: Optional[str]) -> Optional[str]:
@@ -50,6 +50,19 @@ def get_available_fields() -> set:
 def run_tshark_stats(input_file: str) -> Tuple[int, Optional[float], Optional[float], Counter, Dict[str, int], Dict[str, int], Counter]:
     if not shutil.which("tshark"):
         raise RuntimeError("tshark not found on PATH")
+    # Discover available preferences to conditionally enable reassembly
+    def get_available_prefs() -> Set[str]:
+        out = subprocess.run(["tshark", "-G", "defaultprefs"], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        prefs: Set[str] = set()
+        if out.returncode != 0:
+            return prefs
+        for line in out.stdout.splitlines():
+            if ":" in line:
+                key = line.split(":", 1)[0].strip()
+                if key:
+                    prefs.add(key)
+        return prefs
+    prefs = get_available_prefs()
     # Discover available fields to avoid invalid-field failures
     avail = get_available_fields()
     time_field = "frame.time_epoch" if "frame.time_epoch" in avail else None
@@ -81,6 +94,12 @@ def run_tshark_stats(input_file: str) -> Tuple[int, Optional[float], Optional[fl
         local_cell_fields = [f for f in cell_candidates if f in with_fields]
 
         cmd = ["tshark", "-r", input_file, "-Y", "s1ap", "-n", "-T", "fields"]
+        # Enable SCTP reassembly if supported and decode S1AP on standard port
+        if "sctp.desegment_sctp_streams" in prefs:
+            cmd.extend(["-o", "sctp.desegment_sctp_streams:true"])
+        if "sctp.reassemble_user_messages" in prefs:
+            cmd.extend(["-o", "sctp.reassemble_user_messages:true"])
+        cmd.extend(["-d", "sctp.port==36412,s1ap"])
         for f in with_fields:
             cmd.extend(["-e", f])
         cmd.extend(["-E", "separator=\t", "-E", "quote=d", "-E", "occurrence=f"])

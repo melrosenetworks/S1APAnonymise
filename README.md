@@ -71,12 +71,25 @@ python anonymise_s1ap.py \
     - NAS-PDU bytes can be anonymised length‑preserving or zeroed if `--strip-nas` is used.
   - Generates an IMSI mapping file: original digits to anonymised digits (same length), with configurable anonymised MCC/MNC prefix.
   - Supports pcapng input if your Scapy version provides `PcapNgReader`.
+  - Additional options:
+    - `--drop-encrypted-nas`: Drop frames that carry security‑protected NAS (cannot be anonymised without keys).
+    - `--no-prefilter`: Disable Tshark prefilter step (S1AP‑only fast path); enabled by default.
+    - `--s1ap-port`: Decode S1AP on a specific SCTP port for tshark/pyshark (default `36412`).
+    - `--fast-raw-mode` (default) / `--no-fast-raw-mode`: Toggle fast raw‑byte replacement path vs Scapy‑based processing.
+    - `--experimental-workers`, `--experimental-inflight`: Experimental concurrency knobs for NAS anonymisation.
 
 - `run_anonymise.sh`
   - Wrapper for the Python anonymiser with:
     - Default `--include` of common S1AP procedures (9, 11, 12, 13, 18, 21, 23)
     - Optional `--strip-nas` (uncomment in the script)
-    - Post‑run verification using Tshark: IMSI counts before/after, field presence, procedure code distribution
+    - Forwards additional flags to the Python script (e.g., `--drop-encrypted-nas`, `--s1ap-port 38412`)
+    - Post‑run verification using Tshark:
+      - IMSI counts before/after and by field name
+      - MCC‑MNC table (input vs output)
+      - Procedure code distribution (input vs output)
+      - Pass/fail checks:
+        - When `--strip-nas` is enabled, fails if any IMSIs remain in output.
+        - Otherwise, fails if output IMSIs are not anonymised or equal to originals.
   - Usage:
     ```bash
     ./run_anonymise.sh -i INPUT.pcapng -o out/anonymised.pcap
@@ -104,6 +117,12 @@ python anonymise_s1ap.py [-h] -i INPUT [-o OUTPUT] [-m MAP]
                          [--exclude EXCLUDE [EXCLUDE ...]]
                          [--strip-nas]
                          [--anonymise-nas | --no-anonymise-nas]
+                         [--drop-encrypted-nas]
+                         [--no-prefilter]
+                         [--s1ap-port S1AP_PORT]
+                         [--experimental-workers N]
+                         [--experimental-inflight N]
+                         [--fast-raw-mode | --no-fast-raw-mode]
 ```
 
 - `-i/--input`: Input PCAP/PCAPNG file (required)
@@ -114,6 +133,12 @@ python anonymise_s1ap.py [-h] -i INPUT [-o OUTPUT] [-m MAP]
 - `--exclude`: Exclude these S1AP procedure codes (space‑separated)
 - `--anonymise-nas` (default) | `--no-anonymise-nas`: Best‑effort IMSI anonymisation within NAS PDUs (unencrypted NAS only)
 - `--strip-nas`: Zero out NAS PDUs; if an IMSI is still detected and cannot be safely replaced, the frame may be dropped
+- `--drop-encrypted-nas`: Drop frames carrying security‑protected NAS (cannot be anonymised without keys)
+- `--no-prefilter`: Disable Tshark S1AP‑only prefiltering (enabled by default for speed)
+- `--s1ap-port`: SCTP port to decode as S1AP for tshark/pyshark (default: 36412). Use this if your S1AP runs on a non‑standard port so that procedure codes and NAS PDUs are decoded correctly.
+- `--experimental-workers`: Experimental number of worker processes for NAS anonymisation
+- `--experimental-inflight`: Experimental max in‑flight frame queue (default: `workers*16`)
+- `--fast-raw-mode` (default) | `--no-fast-raw-mode`: Use fast raw‑byte replacement path (no checksum fixups) or Scapy‑based processing
 
 Examples:
 
@@ -130,6 +155,12 @@ python anonymise_s1ap.py -i input.pcap -o output.pcap --mcc 234 --mnc 30
 
 # Disable NAS anonymisation (only do direct TBCD/ASCII replacements when found)
 python anonymise_s1ap.py -i input.pcap --no-anonymise-nas
+
+# Decode S1AP on a non-standard SCTP port (e.g., 38412)
+python anonymise_s1ap.py -i input.pcap -o output.pcap --s1ap-port 38412
+
+# Drop frames with security-protected NAS that cannot be anonymised
+python anonymise_s1ap.py -i input.pcap -o output.pcap --drop-encrypted-nas
 ```
 
 Outputs:
@@ -149,8 +180,11 @@ Notes:
 - After running, it prints:
   - IMSI counts before/after (via `e212.imsi`)
   - IMSI field occurrences by field name
+  - MCC‑MNC counts (input vs output)
   - Procedure code distribution (input vs output)
-  - Pass/fail status for simple verification checks
+  - Pass/fail status:
+    - With `--strip-nas`, fails if any IMSIs remain in output
+    - Otherwise, fails if any output IMSIs are not anonymised or equal to originals
 
 ### `s1ap_stats.py` usage
 
@@ -204,6 +238,9 @@ tshark -r output.pcap -Y "s1ap" -T fields -e s1ap.nas_pdu 2>/dev/null \
   - Works by replacing known TBCD encodings (both nibble orders) and ASCII occurrences when found.
   - NAS anonymisation is attempted only for unencrypted NAS. Encrypted NAS cannot be decoded/anonymised.
   - With `--strip-nas`, NAS payloads are zeroed and frames with remaining detectable IMSIs may be dropped.
+- Fast path is enabled by default (`--fast-raw-mode`): raw‑byte replacements without Scapy checksum fixups. Disable with `--no-fast-raw-mode` to use Scapy‑based processing if you need protocol‑aware fixups (slower).
+- A Tshark prefilter step (S1AP‑only) is enabled by default for performance; disable it with `--no-prefilter` if it causes issues in your environment.
+- Use `--drop-encrypted-nas` to remove frames with security‑protected NAS that cannot be anonymised.
 - Depending on capture link‑types and Scapy/Wireshark versions, some tools may show decoding quirks.
 - For protocol‑correct full re‑encoding, extend with ASN.1/PER aware handling (e.g., `pycrate`) and ensure length‑preserving updates of SCTP DATA segments.
 
